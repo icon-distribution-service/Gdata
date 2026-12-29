@@ -1363,5 +1363,13 @@
       "pvz.swf",
       "textLayout_2.0.0.232.swz"
     ]
+  ],
+  "stinkalistic/flash-games": [
+    "34de01b6a0c3f48282cddc9893f82c67835e9c14",
+    [
+      "750785_fpaworld4p1.swf",
+      "752737_fpaworld4p2.swf",
+      "main/750785_fpaworld4p1.swf"
+    ]
   ]
 }
