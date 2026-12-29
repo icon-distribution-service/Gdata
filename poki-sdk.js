@@ -103,7 +103,7 @@ freebuisness/assets(() => {
     var t,
       i = ((t = window.pokiSDKVersion) || (t = e("ab") || "v2.234.2"), "poki-sdk-" + (n ? "kids" : "core") + "-" + t + ".js"),
       r = document.createElement("script");
-    r.setAttribute("src", "https://cdn.jsdelivr.net/gh/icon-distribution-service/d525df6307bccdcc@main/distributed/c842551dfc999b83/poki-sdk-core-v2.234.2.js"),
+    r.setAttribute("src", "https://cdn.jsdelivr.net/gh/gn-math/assets/poki-sdk-core-v2.234.2.js"),
       r.setAttribute("type", "text/javascript"),
       r.setAttribute("crossOrigin", "anonymous"),
       (r.onload = function () {

@@ -21,7 +21,7 @@ freebuisness/assetsvar PokiPlugin = {
         document.head.appendChild(style);
         
         var script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/gh/icon-distribution-service/d525df6307bccdcc@main/distributed/c842551dfc999b83/poki-sdk.js';
+        script.src = 'https://cdn.jsdelivr.net/gh/gn-math/assets/poki-sdk.js';
         script.onload = function(){
             PokiPlugin.onLoad();
         };
