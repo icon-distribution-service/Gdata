@@ -1551,5 +1551,12 @@
       "public/swf/8BallPool.swf",
       "public/swf/Bloxors.swf"
     ]
+  ],
+  "landgreen/n-gon": [
+    "ac77cc891c6570056e45581edae266c38bf706b4",
+    [
+      "",
+      "index.html"
+    ]
   ]
 }
