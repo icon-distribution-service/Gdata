@@ -1050,5 +1050,15 @@
       "TemplateData/style.css",
       "manifest.webmanifest"
     ]
+  ],
+  "bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa": [
+    "475e65ec2f642cf50bb80f09f4f4188cf8c26faa",
+    [
+      "css/styles.css",
+      "engine/phaser-3.24.1.min.js",
+      "game3.js",
+      "h5Sdk.js",
+      "img/HB_ic_rotateScreen.png"
+    ]
   ]
 }
