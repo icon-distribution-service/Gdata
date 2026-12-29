@@ -234,5 +234,12 @@
     [
       ""
     ]
+  ],
+  "ant9012/emu-updated": [
+    "885efdac2141e0ec69d08e63ba923a3fcc1f984e",
+    [
+      "",
+      "loader.js"
+    ]
   ]
 }
