@@ -922,5 +922,18 @@
       "scripts/supportcheck.js",
       "style.css"
     ]
+  ],
+  "blazerida/fnaf": [
+    "2bb119488b921da59a24521a2458a0a8272d9fd8",
+    [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4-halloween",
+      "sl",
+      "ucn",
+      "w"
+    ]
   ]
 }
