@@ -1481,5 +1481,12 @@
       "firebase-analytics-compat.js",
       "firebase-app-compat.js"
     ]
+  ],
+  "buss-beep-3/omygayyatta@13ed2774c457b7e829d7d73be624e3c3a6f2b884": [
+    "13ed2774c457b7e829d7d73be624e3c3a6f2b884",
+    [
+      "games/flash/swf/wheely-5.swf",
+      "games/flash/swf/wheely-6.swf"
+    ]
   ]
 }
