@@ -1120,5 +1120,15 @@
       "style/favicon.ico",
       "style/style.css"
     ]
+  ],
+  "waycrosspublicmedia/fnf": [
+    "3d3a75f09cc25b4591d679ff89e6a4d71c619714",
+    [
+      "akage",
+      "legacy",
+      "mcm",
+      "qt",
+      "redux"
+    ]
   ]
 }
