@@ -1432,5 +1432,12 @@
       "gobble",
       "poki-sdk.js"
     ]
+  ],
+  "bubblfan/ice-dodo": [
+    "60a66beea9d2a1aacb6ca48384112029cd52cebd",
+    [
+      "",
+      "maps/tut1.js"
+    ]
   ]
 }
