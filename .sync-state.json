@@ -1100,5 +1100,15 @@
       "patch/js/poki-sdk-",
       "patch/png/null.png"
     ]
+  ],
+  "mistirk/google@eebffdf79a14f6e01e153d5cd4bed23c432874fb": [
+    "eebffdf79a14f6e01e153d5cd4bed23c432874fb",
+    [
+      "version/time-s3",
+      "version/time-s3/logo.png",
+      "version/time-s3/style.css",
+      "version/time-s3/ts3.jpg&quot;",
+      "version/time-s3/ts3.loader.js"
+    ]
   ]
 }
