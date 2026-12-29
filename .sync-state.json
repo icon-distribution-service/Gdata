@@ -1516,5 +1516,12 @@
       "henry-stickman",
       "mario"
     ]
+  ],
+  "goobertime/math@12f2387f37be9b093112414ab5e6ab148c154c94": [
+    "12f2387f37be9b093112414ab5e6ab148c154c94",
+    [
+      "newgames/houseofhazards/UnityLoader.js",
+      "newgames/houseofhazards/build.json"
+    ]
   ]
 }
