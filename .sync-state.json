@@ -1537,5 +1537,12 @@
       "3main.min.js",
       "html5.gamedistribution.com/rvvASMiM/3d11dfed72a04e00ae9a43ab3fd49bd6"
     ]
+  ],
+  "greggman/webgl-helpers@06e3d45373af0f3ce8f58b472b61835d9678d23a": [
+    "06e3d45373af0f3ce8f58b472b61835d9678d23a",
+    [
+      "examples/unity/TemplateData/UnityProgress.js",
+      "examples/unity/TemplateData/style.css"
+    ]
   ]
 }

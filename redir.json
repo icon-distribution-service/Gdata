@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T23:04:01Z",
+  "updated": "2026-12-29T23:04:05Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -113,7 +113,8 @@
     "genizymath/fnfm": "/distributed/092b4bb86ffba344/",
     "goobertime/math@12f2387f37be9b093112414ab5e6ab148c154c94": "/distributed/32243e3f3f255cbf/",
     "google/filament": "/distributed/1d918b9fd9844772/",
-    "greeniyt/man": "/distributed/96c24d78e81a3490/"
+    "greeniyt/man": "/distributed/96c24d78e81a3490/",
+    "greggman/webgl-helpers@06e3d45373af0f3ce8f58b472b61835d9678d23a": "/distributed/cf91987e20b250ed/"
   },
   "repos": {
     "1516576790": {
@@ -216,7 +217,7 @@
     "1517306138": {
       "name": "66065edb88993922",
       "previous": [],
-      "bytes": 3584759148,
+      "bytes": 3584762028,
       "sources": [
         "whyisthisnotavalable/image-yy",
         "bubblfan/sprunki",
@@ -252,7 +253,8 @@
         "genizymath/fnfm",
         "goobertime/math@12f2387f37be9b093112414ab5e6ab148c154c94",
         "google/filament",
-        "greeniyt/man"
+        "greeniyt/man",
+        "greggman/webgl-helpers@06e3d45373af0f3ce8f58b472b61835d9678d23a"
       ]
     }
   },
