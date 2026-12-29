@@ -78,7 +78,7 @@
         return URL.createObjectURL(blob);
     }
 
-Promise.all([fetch("https://cdn.jsdelivr.net/gh/TomIll6/gdata@main/game-recovery/they-are-coming.wasm").then(r=>r.blob()).then(blob=>URL.createObjectURL(blob)),fetch(config.dataUrl).then(r=>r.blob()).then(blob=>URL.createObjectURL(blob))]).then(([blobUrl,dataUrl]) => {
+Promise.all([fetch("https://cdn.jsdelivr.net/gh/icon-distribution-service/gdata@main/game-recovery/they-are-coming.wasm").then(r=>r.blob()).then(blob=>URL.createObjectURL(blob)),fetch(config.dataUrl).then(r=>r.blob()).then(blob=>URL.createObjectURL(blob))]).then(([blobUrl,dataUrl]) => {
  config.dataUrl=dataUrl;
     config.codeUrl = blobUrl;
 

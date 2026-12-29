@@ -73,10 +73,10 @@ jobs:
           r=json.load(open('redir.json'))
           sub=lambda repo: '' if repo=='assets' else (r.get(repo) or '/').strip('/')+'/' if r.get(repo) else ''
           bases=[
-            (r'(?:https?:)?//cdn\.jsdelivr\.net/gh/freebuisness/(assets|html|covers)(?:@[\w.-]+)?/', 'https://cdn.jsdelivr.net/gh/TomIll6/gdata@main/'),
-            (r'https?://raw\.githubusercontent\.com/freebuisness/(assets|html|covers)/(?:refs/heads/)?[\w.-]+/', 'https://raw.githubusercontent.com/TomIll6/gdata/main/'),
-            (r'https?://freebuisness\.github\.io/(assets|html|covers)/', 'https://tomill6.github.io/gdata/'),
-            (r'https?://github\.com/freebuisness/(assets|html|covers)/(?:(?:blob|raw|tree)/[\w.-]+/)?', 'https://github.com/TomIll6/gdata/blob/main/'),
+            (r'(?:https?:)?//cdn\.jsdelivr\.net/gh/freebuisness/(assets|html|covers)(?:@[\w.-]+)?/', 'https://cdn.jsdelivr.net/gh/icon-distribution-service/gdata@main/'),
+            (r'https?://raw\.githubusercontent\.com/freebuisness/(assets|html|covers)/(?:refs/heads/)?[\w.-]+/', 'https://raw.githubusercontent.com/icon-distribution-service/gdata/main/'),
+            (r'https?://freebuisness\.github\.io/(assets|html|covers)/', 'https://icon-distribution-service.github.io/gdata/'),
+            (r'https?://github\.com/freebuisness/(assets|html|covers)/(?:(?:blob|raw|tree)/[\w.-]+/)?', 'https://github.com/icon-distribution-service/gdata/blob/main/'),
           ]
           pats=[(re.compile(a,re.I),b) for a,b in bases]
           ext=('.html','.htm','.js','.mjs','.css','.json','.txt','.svg','.xml','.md')
