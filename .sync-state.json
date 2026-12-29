@@ -1220,5 +1220,14 @@
       "fivenightsatshrek/TemplateData/style.css",
       "fivenightsatshrek/logo.png"
     ]
+  ],
+  "st39/sdk": [
+    "8d7d79eb2547de4c91ee0943f0b5bf13ba3bd837",
+    [
+      "api.js",
+      "ga.js",
+      "sdk.js",
+      "sdkjs.js"
+    ]
   ]
 }
