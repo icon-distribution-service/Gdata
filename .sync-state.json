@@ -139,5 +139,15 @@
       "h5Sdk.js",
       "img/HB_ic_rotateScreen.png"
     ]
+  ],
+  "3kh0/3kh0-lite@d5cf6bb79a6427ada99e7f2e31425325f454565d": [
+    "d5cf6bb79a6427ada99e7f2e31425325f454565d",
+    [
+      "projects/superhot/UnityLoader.js",
+      "projects/superhot/styles.css",
+      "projects/superhot/webgl.datagz",
+      "projects/superhot/webgl.jsgz",
+      "projects/superhot/webgl.memgz"
+    ]
   ]
 }
