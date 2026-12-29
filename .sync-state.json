@@ -1130,5 +1130,14 @@
       "qt",
       "redux"
     ]
+  ],
+  "awaiblecomponent/575": [
+    "cee0bf5c622b8fed3e9ec1b15294c3243db465dc",
+    [
+      "Build",
+      "logo.png",
+      "sprinter.swf",
+      "style.css"
+    ]
   ]
 }
