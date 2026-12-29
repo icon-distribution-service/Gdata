@@ -1395,5 +1395,13 @@
       "Image.png",
       "TemplateData/style.css"
     ]
+  ],
+  "waycrosspublicmedia/fnfmods": [
+    "8679c0fe47a99f5657f04958fd06c5abdaa4a6b9",
+    [
+      "indie",
+      "pibby",
+      "twiddlefinger"
+    ]
   ]
 }
