@@ -1193,5 +1193,14 @@
       "main.js",
       "mains.js"
     ]
+  ],
+  "oozaru341/clickjogos@a18a27ddb0e3fe3f0c48225a5908607023c90523": [
+    "a18a27ddb0e3fe3f0c48225a5908607023c90523",
+    [
+      "jogos/games/wheely.swf",
+      "jogos/games/wheely2.swf",
+      "jogos/games/wheely3.swf",
+      "jogos/games/wheely4.swf"
+    ]
   ]
 }
