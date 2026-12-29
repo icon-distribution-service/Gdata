@@ -1307,5 +1307,13 @@
       "Build/CheeseChompers3dWebUpdate.loader.js",
       "TemplateData/styles.css"
     ]
+  ],
+  "bubbls/ruffle@31ceb2935f9422effe7c04c3e981d45d94ddf8b3": [
+    "31ceb2935f9422effe7c04c3e981d45d94ddf8b3",
+    [
+      "c2tag.js",
+      "jtag.js",
+      "offtag.js"
+    ]
   ]
 }
