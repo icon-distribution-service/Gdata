@@ -176,5 +176,13 @@
     [
       "games/pokemonfirered/rom.gba"
     ]
+  ],
+  "a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76": [
+    "81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76",
+    [
+      "games/pokemonemerald/pokemonemerald.gba",
+      "storage/emulatorjs/data",
+      "storage/emulatorjs/data/loader.js"
+    ]
   ]
 }
