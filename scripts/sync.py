@@ -6,6 +6,7 @@ once its target really exists here, so a failed source keeps working upstream.
 """
 import json, os, re, secrets, shutil, subprocess, tempfile, time
 from urllib.parse import unquote
+import urllib.request, urllib.error
 
 OWNER, REPO = 'icon-distribution-service', 'gdata'
 GIT_BASE = os.environ.get('GIT_BASE', 'https://github.com')
@@ -15,6 +16,11 @@ DEADLINE = time.time() + 60 * int(os.environ.get('MAX_MINUTES', 320))
 MIN_FREE = int(os.environ.get('MIN_FREE_BYTES', 3 * 1024**3))  # runner disk headroom
 pending = 0
 PUSH = os.environ.get('NO_PUSH') != '1'
+SOFT = int(os.environ.get('SOFT_BYTES', 5 * 1024**3))   # no new sources past this
+HARD = int(os.environ.get('HARD_BYTES', 9 * 1024**3))   # nothing at all past this
+ORG = 'icon-distribution-service'
+SPARSE = ['*' + e for e in ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.xml', '.svg',
+                            '.txt', '.framework', '.asset', '.html-a')]
 TEXT = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.xml', '.svg', '.txt',
         '.framework', '.asset', '.html-a')
 # source repo -> fixed destination ('' = repo root) or redir.json key
@@ -49,11 +55,80 @@ def parse(m):
         key += '@' + ref
     return key, unquote(m['path'] or '').strip('/')
 
-def text_files():
-    for p in git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0'):
+class Org:
+    """The few GitHub API calls needed. GH_TOKEN needs Contents and Administration write."""
+    def call(self, method, path, body=None):
+        req = urllib.request.Request('https://api.github.com' + path, method=method,
+            data=json.dumps(body).encode() if body else None,
+            headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'User-Agent': 'gdata-sync'})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            raise
+    def by_name(self, name): return self.call('GET', f'/repos/{ORG}/{name}')
+    def by_id(self, rid): return self.call('GET', f'/repositories/{rid}')
+    def rename(self, old, new): return self.call('PATCH', f'/repos/{ORG}/{old}', {'name': new})
+    def create(self, name): return self.call('POST', f'/orgs/{ORG}/repos', {'name': name, 'private': False})
+
+def discover(org, redir):
+    """Register Gdata2, Gdata3, ... by numeric id, which survives renames."""
+    repos = redir.setdefault('repos', {})
+    for n in range(2, 51):
+        info = org.by_name(f'Gdata{n}')
+        if info and str(info['id']) not in repos:
+            repos[str(info['id'])] = {'name': info['name'], 'previous': [], 'bytes': 0, 'sources': []}
+
+def rotate(org, redir):
+    """Give every storage repo a new random name. The old one is saved before renaming."""
+    plan = []
+    for rid, r in list(redir['repos'].items()):
+        info = org.by_id(rid)
+        if not info: print(f'repo {rid} ({r["name"]}) is gone; its sources will be re-synced'); continue
+        for old in (r['name'], info['name']):
+            if old not in r['previous']: r['previous'].append(old)
+        r['bytes'] = max(r['bytes'], info.get('size', 0) * 1024)
+        plan.append((r, info['name']))
+    save('redir.json', redir); commit('Record storage repo names before renaming')
+    for r, current in plan:
+        new = secrets.token_hex(8)
+        org.rename(current, new); r['name'] = new
+    save('redir.json', redir); commit('Rename storage repos')
+
+def clone(name):
+    d = tempfile.mkdtemp(prefix='store-')
+    git('clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', f'{GIT_BASE}/{ORG}/{name}.git', d)
+    git('sparse-checkout', 'set', '--no-cone', *SPARSE, cwd=d)
+    if git('ls-remote', '--heads', 'origin', cwd=d): git('checkout', '-q', 'main', cwd=d)
+    else: git('symbolic-ref', 'HEAD', 'refs/heads/main', cwd=d)
+    for k in ('user.name', 'user.email'):
+        git('config', k, git('config', k).strip(), cwd=d)
+    return d
+
+def fix_renamed(redir, dirs):
+    """Point every link that uses an earlier repo name at the current one."""
+    live = {r['name'].lower() for r in redir['repos'].values()}
+    new = {old.lower(): r['name'] for r in redir['repos'].values() for old in r['previous']
+           if old.lower() not in live}
+    if not new: return
+    rx = re.compile(r'(icon-distribution-service(?:\.github\.io)?/)(' +
+                    '|'.join(map(re.escape, new)) + r')(?![\w-])', re.I)
+    for d in dirs:
+        for p in text_files(d):
+            old = read(p)
+            if old and ORG in old.lower():
+                out = rx.sub(lambda m: m[1] + new[m[2].lower()], old)
+                if out != old: write(p, out)
+        commit('Update renamed repo links', d)
+
+def write(p, text):
+    with open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f: f.write(text)
+
+def text_files(root='.'):
+    for p in git('ls-files', '-z', '--cached', '--others', '--exclude-standard', cwd=root).split('\0'):
         if p.lower().endswith(TEXT) and not p.startswith(('.', 'scripts/', 'tests/')) \
-           and p != 'redir.json' and os.path.isfile(p):
-            yield p
+           and p != 'redir.json' and os.path.isfile(os.path.join(root, p)):
+            yield os.path.join(root, p)
 
 def read(p):
     try:
@@ -65,12 +140,13 @@ HOSTS = ('jsdelivr', 'githubusercontent', 'githack', 'statically', '.github.io')
 def urls_in(text):
     return URL.finditer(text) if any(h in text for h in HOSTS) else ()
 
-def wanted_paths():
+def wanted_paths(dirs=('.',)):
     want = {k: set() for k in FIXED}
-    for p in text_files():
-        for m in urls_in(read(p) or ''):
-            hit = parse(m)
-            if hit: want.setdefault(hit[0], set()).add(hit[1])
+    for d in dirs:
+        for p in text_files(d):
+            for m in urls_in(read(p) or ''):
+                hit = parse(m)
+                if hit: want.setdefault(hit[0], set()).add(hit[1])
     return want
 
 def select(tree, paths):
@@ -87,15 +163,16 @@ def select(tree, paths):
 def out_of_room():
     return time.time() > DEADLINE or shutil.disk_usage('.').free < MIN_FREE
 
-def commit(msg):
+def commit(msg, cwd='.'):
     global pending
     pending = 0
-    git('add', '-A', '--sparse')
-    if subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode == 0: return
-    git('commit', '-qm', msg)
+    git('add', '-A', '--sparse', cwd=cwd)
+    if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=cwd).returncode == 0: return
+    git('commit', '-qm', msg, cwd=cwd)
     if PUSH:
-        git('push', '-q', 'origin', 'HEAD')
-        git('sparse-checkout', 'reapply')        # drop pushed binaries from disk
+        git('push', '-q', 'origin', 'HEAD', cwd=cwd)
+        if os.path.exists(os.path.join(cwd, '.git/info/sparse-checkout')):
+            git('sparse-checkout', 'reapply', cwd=cwd)  # drop pushed binaries from disk
 
 def unchanged(key, paths, state):
     """Already synced at the current commit: decided without downloading anything."""
@@ -107,7 +184,7 @@ def unchanged(key, paths, state):
     except subprocess.CalledProcessError: return False
     return out.split('\t')[0] == old[0]
 
-def mirror(key, dest, paths, state):
+def mirror(key, dest, paths, state, store='.', room=HARD):
     global pending
     if unchanged(key, paths, state): return 0
     name, _, ref = key.partition('@')
@@ -128,7 +205,7 @@ def mirror(key, dest, paths, state):
         man_path = f'.sync/{re.sub(r"[^a-z0-9.-]+", "_", key.lower())}.json'
         man = load(man_path, {})
         here = {}
-        for line in git('ls-files', '-s', '-z', '--', dest or '.').split('\0'):
+        for line in git('ls-files', '-s', '-z', '--', dest or '.', cwd=store).split('\0'):
             if line:
                 meta, path = line.split('\t', 1)
                 here[path] = meta.split()[1]
@@ -142,85 +219,133 @@ def mirror(key, dest, paths, state):
         used, done = 0, True
         for i in range(0, len(need), 200):
             if out_of_room(): done = False; break
+            if used >= room: done = False; break
             batch = need[i:i + 200]
             git('--literal-pathspecs', 'checkout', '-q', sha, '--pathspec-from-file=-',
                 '--pathspec-file-nul', cwd=tmp, inp='\0'.join(batch))
             for f in batch:
-                src, out = os.path.join(tmp, f), os.path.join(dest, f)
+                src, out = os.path.join(tmp, f), os.path.join(store, dest, f)
                 size = os.path.getsize(src)
                 if size > MAX_FILE: print(f'  too large, left upstream: {key}/{f}'); continue
+                if used + size > room: done = False; print(f'  repo full, rest left upstream: {key}'); break
                 os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
                 shutil.copyfile(src, out)
                 man[f] = tree[f]; used += size; pending += size
                 if pending >= PUSH_BYTES:
-                    save(man_path, man); commit(f'Sync {key} (part)')
+                    save(man_path, man); commit(f'Sync {key} (part)', store)
         save(man_path, man)
         if done: state[key] = stamp
         return used
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-def rewrite(sources):
+def rewrite(sources, complete, dirs):
+    """sources: key -> (folder, repo name, repo directory)."""
+    index = {}
+    for _, _, d in sources.values():
+        if d not in index:
+            files = set(git('ls-files', '-z', cwd=d).split('\0'))   # index, so sparse files count
+            index[d] = files, {f[:i] for f in files for i, c in enumerate(f) if c == '/'}
     def sub(m):
         hit = parse(m)
         if not hit or hit[0] not in sources: return m[0]
         key, path = hit
-        dest = sources[key]
+        dest, repo, d = sources[key]
+        files, folders = index[d]
         local = os.path.join(dest, path).rstrip('/')
         # Not mirrored (skipped, too large, or missing) -> leave the original URL.
-        if not (local in files or (local in dirs and key in complete)):
+        if not (local in files or (local in folders and key in complete)):
             if path or key not in complete: return m[0]
         orig = (m['path'] or '').strip('/')            # keep %20 etc. as written
         tail = os.path.join(dest, orig) if orig else dest
         if (m['path'] or '').endswith('/') and tail and not tail.endswith('/'): tail += '/'
-        if m['jsd']: return f'https://cdn.jsdelivr.net/gh/{OWNER}/{REPO}@main/{tail}'
-        if m['raw']: return f'https://raw.githubusercontent.com/{OWNER}/{REPO}/main/{tail}'
-        return f'https://{OWNER}.github.io/{REPO}/{tail}'
-    complete = sources.pop('_complete')
-    files = set(git('ls-files', '-z').split('\0'))  # index, so sparse files count
-    dirs = {f[:i] for f in files for i, c in enumerate(f) if c == '/'}
-    n = 0
-    for p in text_files():
-        old = read(p)
-        if old is None or not any(h in old for h in HOSTS): continue
-        new = URL.sub(sub, old)
-        if new != old:
-            with open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f: f.write(new)
-            n += 1
-    print('rewrote', n, 'files')
+        jsd = f'https://cdn.jsdelivr.net/gh/{ORG}/{repo}@main/{tail}'
+        if m['jsd']: return jsd
+        if m['raw']: return f'https://raw.githubusercontent.com/{ORG}/{repo}/main/{tail}'
+        if repo == REPO: return f'https://{ORG}.github.io/{REPO}/{tail}'
+        # Storage repos have no Pages site; jsDelivr serves assets but not web pages.
+        return m[0] if local in folders or local.endswith(('.html', '.htm')) else jsd
+    for root in dirs:
+        n = 0
+        for p in text_files(root):
+            old = read(p)
+            if old is None or not any(h in old for h in HOSTS): continue
+            new = URL.sub(sub, old)
+            if new != old: write(p, new); n += 1
+        print('rewrote', n, 'files')
+        commit('Point URLs at Gdata folders', root)
 
-def main():
+def main(org=None, opener=clone):
+    org = org or (Org() if os.environ.get('GH_TOKEN') else None)
     redir = load('redir.json', {})
     state = load('.sync-state.json', {})
     ids = redir.setdefault('sources', {})
-    want, ok = wanted_paths(), {}
+    repos = redir.setdefault('repos', {})
+    size = {'.': 0}
+    if org:
+        discover(org, redir)
+        rotate(org, redir)
+        size['.'] = (org.by_name('Gdata') or {}).get('size', 0) * 1024
+    live = {rid: r for rid, r in repos.items() if not org or org.by_id(rid)}
+    where = {rid: opener(r['name']) for rid, r in live.items()}
+    for rid, d in where.items(): size[d] = live[rid]['bytes']
+    dirs = ['.', *where.values()]
+    fix_renamed(redir, dirs)
+
+    want, ok = wanted_paths(dirs), {}
     # Keep syncing sources whose URLs were already rewritten on an earlier run.
-    seen = load('.sync/wanted.json', {})
-    for k, v in seen.items(): want.setdefault(k, set()).update(unquote(x) for x in v)
+    for k, v in load('.sync/wanted.json', {}).items(): want.setdefault(k, set()).update(unquote(x) for x in v)
     save('.sync/wanted.json', {k: sorted(v) for k, v in sorted(want.items())})
+    home = {k: rid for rid, r in repos.items() for k in r['sources']}
+
+    def place(key):
+        """(repo id or None for Gdata, directory), creating a repo when all are full."""
+        if key in home: return (home[key], where[home[key]]) if home[key] in where else None
+        if key in ids or key in FIXED or size['.'] < SOFT: return None, '.'
+        for rid, d in where.items():
+            if size[d] < SOFT: return rid, d
+        if not org: return None
+        name = secrets.token_hex(8)
+        rid = str(org.create(name)['id'])
+        repos[rid] = {'name': name, 'previous': [], 'bytes': 0, 'sources': []}
+        where[rid] = d = opener(name); size[d] = 0; dirs.append(d)
+        return rid, d
+
     # Never-synced first, most-referenced first, so reruns go straight to what is missing.
     for key in sorted(want, key=lambda k: (k in state, k not in FIXED, -len(want[k]), k)):
         fixed, legacy = FIXED.get(key, (None, None))
+        if key in home and home[key] not in where:     # its repo was deleted: place it again
+            repos[home[key]]['sources'].remove(key); del home[key]; state.pop(key, None)
+            if os.path.exists(m := f'.sync/{re.sub(r"[^a-z0-9.-]+", "_", key.lower())}.json'): os.remove(m)
         if fixed is not None: dest = fixed
         else:
             route = (redir.get(legacy) if legacy else ids.get(key)) or f'/distributed/{secrets.token_hex(8)}/'
             dest = route.strip('/')
+        spot = place(key)
+        if not spot: print(f'{key}: no storage repo available'); continue
+        rid, d = spot
+        name = repos[rid]['name'] if rid else REPO
         if out_of_room():
-            if key in state and (fixed == '' or ids.get(key) or redir.get(legacy or '')): ok[key] = dest
+            if key in state: ok[key] = dest, name, d
             continue
-        try: used = mirror(key, dest, want[key], state)
+        try: used = mirror(key, dest, want[key], state, d, max(HARD - size[d], 0))
         except (subprocess.CalledProcessError, OSError) as e:
             print(f'{key}: skipped ({(getattr(e, "stderr", "") or str(e)).strip()[:200]})'); continue
+        size[d] += used
         if dest:
             if legacy: redir[legacy] = f'/{dest}/'
             else: ids[key] = f'/{dest}/'
-        ok[key] = dest
-        redir['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()) if used else redir.get('updated')
+        ok[key] = dest, name, d
+        if rid:
+            repos[rid]['bytes'] = size[d]
+            if key not in home: home[key] = rid; repos[rid]['sources'].append(key)
+        if used:
+            redir['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+            if d != '.': commit(f'Sync {key}', d)        # content first, then the index
         save('redir.json', redir); save('.sync-state.json', state)
         if used: commit(f'Sync {key}')
-    ok['_complete'] = {k: set(want[k]) for k in ok if k != '_complete' and k in state}
-    rewrite(ok)
-    commit('Point URLs at Gdata folders')
+    rewrite(ok, {k for k in ok if k in state}, dirs)
+    commit('Update index')
     print(f'{len(set(want) - set(state))} of {len(want)} sources still to sync')
 
 if __name__ == '__main__':

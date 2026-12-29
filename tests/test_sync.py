@@ -38,5 +38,53 @@ class SyncTest(unittest.TestCase):
         self.assertTrue((d / 'game/c.js').exists())
         self.assertEqual(json.loads((site / 'redir.json').read_text())['sources']['bubbls/ugs-assets'], dest)
 
+class FakeOrg:
+    def __init__(self, up):
+        self.up, self.repos = up, {7: 'Gdata2'}
+    def by_name(self, n):
+        if n == 'Gdata': return {'size': 10**8}             # main repo is already full
+        return next(({'id': i, 'name': v, 'size': 0} for i, v in self.repos.items() if v == n), None)
+    def by_id(self, i): return {'id': int(i), 'name': self.repos[int(i)], 'size': 0}
+    def rename(self, old, new):
+        i = next(i for i, v in self.repos.items() if v == old)
+        self.repos[i] = new
+        (self.up / f'{old}.git').rename(self.up / f'{new}.git')
+
+class RotateTest(unittest.TestCase):
+    def test_new_source_goes_to_storage_repo_and_links_follow_renames(self):
+        t = pathlib.Path(tempfile.mkdtemp())
+        up, site = t / 'up', t / 'site'
+        repo(up / 'some/src.git', {'a.js': 'a'})
+        repo(up / 'icon-distribution-service/Gdata2.git', {'keep.txt': 'k'})
+        store = up / 'icon-distribution-service/Gdata2.git'
+        subprocess.run(['git', '-C', str(store), 'branch', '-M', 'main'], check=True)
+        store.rename(t / 'seed')                                # pushes need a bare repo
+        subprocess.run(['git', 'clone', '-q', '--bare', str(t / 'seed'), str(store)], check=True)
+        for k in ('uploadpack.allowFilter',):
+            subprocess.run(['git', '-C', str(store), 'config', k, 'true'], check=True)
+        repo(site, {'p.html': '<script src="https://cdn.jsdelivr.net/gh/some/src@main/a.js"></script>'})
+        origin = t / 'origin.git'
+        subprocess.run(['git', 'clone', '-q', '--bare', str(site), str(origin)], check=True)
+        subprocess.run(['git', '-C', str(site), 'remote', 'add', 'origin', str(origin)], check=True)
+        sys.path.insert(0, str(pathlib.Path(SCRIPT).parent))
+        import sync
+        sync.GIT_BASE, sync.MIN_FREE = f'file://{up}', 0
+        org = FakeOrg(up / 'icon-distribution-service')
+        os.environ.setdefault('GIT_CONFIG_COUNT', '2')
+        os.environ.update(GIT_CONFIG_KEY_0='user.name', GIT_CONFIG_VALUE_0='t',
+                          GIT_CONFIG_KEY_1='user.email', GIT_CONFIG_VALUE_1='t@t')
+        old = os.getcwd(); os.chdir(site)
+        try:
+            sync.main(org); first = org.repos[7]
+            self.assertIn(f'/{first}@main/distributed/', (site / 'p.html').read_text())
+            sync.main(org); second = org.repos[7]
+        finally: os.chdir(old)
+        self.assertNotEqual(first, second)
+        self.assertEqual(len(second), 16)
+        self.assertIn(f'/{second}@main/distributed/', (site / 'p.html').read_text())
+        redir = json.loads((site / 'redir.json').read_text())
+        self.assertEqual(redir['repos']['7']['name'], second)
+        self.assertEqual(redir['repos']['7']['sources'], ['some/src'])
+
 if __name__ == '__main__':
     unittest.main()
