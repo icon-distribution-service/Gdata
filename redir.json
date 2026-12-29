@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T22:55:16Z",
+  "updated": "2026-12-29T22:55:25Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -90,7 +90,8 @@
     "greeniyt/y": "/distributed/3ca1c7339cf0e193/",
     "howstheaqua/flashgames": "/distributed/45cfc0e737b37d2f/",
     "nashlegend/plants.vs.zombies": "/distributed/4cd331dcc9321a44/",
-    "stinkalistic/flash-games": "/distributed/bdde8db3fdf0f62a/"
+    "stinkalistic/flash-games": "/distributed/bdde8db3fdf0f62a/",
+    "ugbontop/sonic-mania-inyourbrowser": "/distributed/fb15a6bfd778c4ed/"
   },
   "repos": {
     "1516576790": {
@@ -193,7 +194,7 @@
     "1517306138": {
       "name": "66065edb88993922",
       "previous": [],
-      "bytes": 576034525,
+      "bytes": 576218924,
       "sources": [
         "whyisthisnotavalable/image-yy",
         "bubblfan/sprunki",
@@ -206,7 +207,8 @@
         "greeniyt/y",
         "howstheaqua/flashgames",
         "nashlegend/plants.vs.zombies",
-        "stinkalistic/flash-games"
+        "stinkalistic/flash-games",
+        "ugbontop/sonic-mania-inyourbrowser"
       ]
     }
   },
