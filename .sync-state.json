@@ -996,5 +996,16 @@
       "soft",
       "tricky"
     ]
+  ],
+  "bubbls/ruffle@8ba7f083496ec787377881857d02bb2012cd7ffa": [
+    "8ba7f083496ec787377881857d02bb2012cd7ffa",
+    [
+      "99balls.js",
+      "cookieman.js",
+      "diamondengine.js",
+      "djs.js",
+      "fullapi.js",
+      "gameapi.js"
+    ]
   ]
 }
