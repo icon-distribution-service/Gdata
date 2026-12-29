@@ -1211,5 +1211,14 @@
       "TemplateData/style.css",
       "v2.79e5f6f6325b0faa1b66.js"
     ]
+  ],
+  "shayderrr/newports@501858e7d2d24dad4467463cdad972db0b19cd37": [
+    "501858e7d2d24dad4467463cdad972db0b19cd37",
+    [
+      "fivenightsatshrek/Build",
+      "fivenightsatshrek/TemplateData/favicon.ico",
+      "fivenightsatshrek/TemplateData/style.css",
+      "fivenightsatshrek/logo.png"
+    ]
   ]
 }
