@@ -1323,5 +1323,13 @@
       "offlineclient.js",
       "runtime.js"
     ]
+  ],
+  "bubbls/youtube-playables@c5eefc5c13316b94c58e63cb5270b99a13c88fea": [
+    "c5eefc5c13316b94c58e63cb5270b99a13c88fea",
+    [
+      "solar-smash",
+      "solar-smash/StreamingAssets/AssetBundles/WebGL/planets",
+      "solar-smash/StreamingAssets/AssetBundles/WebGL/planets2"
+    ]
   ]
 }
