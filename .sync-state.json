@@ -1090,5 +1090,15 @@
       "papery-planes",
       "pixel-gun-survival"
     ]
+  ],
+  "genizy/gh": [
+    "906ba5a1d44d09a760dda903cbc79f89ff72ec6c",
+    [
+      "Build/Gladihoppers.json",
+      "patch/images/null.png",
+      "patch/js/poki-master-loader.js",
+      "patch/js/poki-sdk-",
+      "patch/png/null.png"
+    ]
   ]
 }
