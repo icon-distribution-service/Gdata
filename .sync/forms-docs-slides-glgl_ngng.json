@@ -1,0 +1,17 @@
+{
+  "Build/Granny 2.framework.js": "27e9b5b0b259158a46b35a14e16f792333714b6b",
+  "Build/Granny 2.framework7.js": "0e73cf01868b669fa9be55dec2ce95f32066b2f0",
+  "Build/Granny 2.frameworkx.js": "0e73cf01868b669fa9be55dec2ce95f32066b2f0",
+  "Build/Granny 2.loader.js": "16d4b5b20de31f116dfa154e8c16de0c697cf0dc",
+  "Build/Granny 2_part1.data": "c6f0265bebab095650fde7d6f5426a967e0cc23e",
+  "Build/Granny 2_part1.wasm": "480c7cc00a9ab49184f398a1d7c5762c1db64991",
+  "Build/Granny 2_part2.data": "9cfff117547a9640daa13490ace28030dfaed324",
+  "Build/Granny 2_part2.wasm": "63ea53f72108d4c8d17b76ae4f46f6a88b5a7a6e",
+  "Build/Granny 2_part3.data": "0c533c4f38c8abc7eaffea29adba0954c6d8d3f2",
+  "TemplateData/background.png": "d4d6c42bc665ec30007d7d50a360d7510aed29b2",
+  "TemplateData/logo.png": "bdfba66dc67c06618ce4d7ad0262c475b1a58a27",
+  "TemplateData/progress-bar-empty-dark.png": "d01612f729991d6b606e9148c70014b2d5aa5a00",
+  "TemplateData/progress-bar-full-dark.png": "c432c8666d955307ec7c690ef3624e50093513fe",
+  "TemplateData/styles.css": "bca8afa9a0a512953ab207c17d00351df513f1ee",
+  "TemplateData/unity-logo-dark.png": "2c3323841b378f8f84e7bf977e1292a982fe563b"
+}
