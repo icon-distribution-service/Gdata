@@ -894,5 +894,19 @@
       "portaboy",
       "swordfight"
     ]
+  ],
+  "bubblfan/vex": [
+    "0a8c9667e3ca81b70d82b388130fb75c65ad6699",
+    [
+      "1/vex.swf",
+      "2/vex2.swf",
+      "3-xmas",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "x3m-2"
+    ]
   ]
 }
