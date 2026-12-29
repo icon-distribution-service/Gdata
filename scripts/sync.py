@@ -92,7 +92,7 @@ def identify(redir):
     ORG, REPO = me['owner'], me['repo']
     OLD_OWNERS.clear(); OLD_OWNERS.update(x.lower() for x in me['previous_owners'])
 
-def rotate(org, redir):
+def rotate(org, redir, rename=True):
     """Give every storage repo a new random name. The old one is saved before renaming."""
     plan, gone = [], []
     for rid, r in list(redir['repos'].items()):
@@ -103,7 +103,8 @@ def rotate(org, redir):
         for old in (r['name'], info['name']):
             if old not in r['previous']: r['previous'].append(old)
         r['bytes'] = max(r['bytes'], info.get('size', 0) * 1024)
-        plan.append((r, info['name']))
+        if rename: plan.append((r, info['name']))
+        else: r['name'] = info['name']
     save('redir.json', redir); commit('Record storage repo names before renaming')
     for r, current in plan:
         new = secrets.token_hex(8)
@@ -232,7 +233,7 @@ def commit(msg, cwd='.'):
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=cwd).returncode == 0: return
     git('commit', '-qm', msg, cwd=cwd)
     if PUSH:
-        push(cwd)
+        t0 = time.time(); push(cwd); print(f'  pushed in {time.time() - t0:.0f}s: {msg}')
         if os.path.exists(os.path.join(cwd, '.git/info/sparse-checkout')):
             git('sparse-checkout', 'reapply', cwd=cwd)  # drop pushed binaries from disk
 
@@ -283,8 +284,14 @@ def mirror(key, dest, paths, state, store='.', room=HARD):
             if out_of_room(): done = False; break
             if used >= room: done = False; break
             batch = need[i:i + 200]
+            t0 = time.time()
+            try: git('-c', 'fetch.negotiationAlgorithm=noop', 'fetch', 'origin', '--no-tags',
+                     '--no-write-fetch-head', '--recurse-submodules=no', '--filter=blob:none', '--stdin',
+                     cwd=tmp, inp=''.join(tree[f] + '\n' for f in batch))
+            except subprocess.CalledProcessError: pass  # checkout below fetches what is missing
             git('--literal-pathspecs', 'checkout', '-q', sha, '--pathspec-from-file=-',
                 '--pathspec-file-nul', cwd=tmp, inp='\0'.join(batch))
+            print(f'  {key}: {i + len(batch)}/{len(need)} files, download {time.time() - t0:.0f}s')
             for f in batch:
                 src, out = os.path.join(tmp, f), os.path.join(store, dest, f)
                 size = os.path.getsize(src)
@@ -347,7 +354,7 @@ def main(org=None, opener=clone):
     identify(redir)
     gone = []
     if org:
-        gone = rotate(org, redir)
+        gone = rotate(org, redir, os.environ.get('CONTINUE') != 'true')
         size['.'] = (org.by_name(REPO) or {}).get('size', 0) * 1024
     where = {rid: opener(r['name']) for rid, r in repos.items()}
     for rid, d in where.items(): size[d] = repos[rid]['bytes']
@@ -356,6 +363,7 @@ def main(org=None, opener=clone):
     restore(gone, redir, state, dirs)
 
     want, ok = wanted_paths(dirs), {}
+    before, copied = set(state), 0
     # Keep syncing sources whose URLs were already rewritten on an earlier run.
     for k, v in load('.sync/wanted.json', {}).items(): want.setdefault(k, set()).update(unquote(x) for x in v)
     save('.sync/wanted.json', {k: sorted(v) for k, v in sorted(want.items())})
@@ -371,6 +379,7 @@ def main(org=None, opener=clone):
         name = secrets.token_hex(8)
         rid = str(org.create(name)['id'])
         repos[rid] = {'name': name, 'previous': [], 'bytes': 0, 'sources': []}
+        save('redir.json', redir); commit(f'Add storage repo {name}')
         where[rid] = d = opener(name); size[d] = 0; dirs.append(d)
         return rid, d
 
@@ -381,6 +390,7 @@ def main(org=None, opener=clone):
         else:
             route = (redir.get(legacy) if legacy else ids.get(key)) or f'/distributed/{secrets.token_hex(8)}/'
             dest = route.strip('/')
+        if out_of_room() and not (key in state and (key in home or key in ids or key in FIXED)): continue
         spot = place(key)
         if not spot: print(f'{key}: no storage repo available'); continue
         rid, d = spot
@@ -391,7 +401,7 @@ def main(org=None, opener=clone):
         try: used = mirror(key, dest, want[key], state, d, max(HARD - size[d], 0))
         except (subprocess.CalledProcessError, OSError) as e:
             print(f'{key}: skipped ({(getattr(e, "stderr", "") or str(e)).strip()[:200]})'); continue
-        size[d] += used
+        size[d] += used; copied += used
         if dest:
             if legacy: redir[legacy] = f'/{dest}/'
             else: ids[key] = f'/{dest}/'
@@ -406,7 +416,10 @@ def main(org=None, opener=clone):
         if used: commit(f'Sync {key}')
     rewrite(ok, {k for k in ok if k in state}, dirs)
     commit('Update index')
-    print(f'{len(set(want) - set(state))} of {len(want)} sources still to sync')
+    left = len(set(want) - set(state))
+    print(f'{left} of {len(want)} sources still to sync')
+    if left and (copied or set(state) - before) and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write('more=true\n')
 
 if __name__ == '__main__':
     main()

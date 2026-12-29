@@ -75,7 +75,10 @@ class RotateTest(unittest.TestCase):
                           GIT_CONFIG_KEY_1='user.email', GIT_CONFIG_VALUE_1='t@t')
         old = os.getcwd(); os.chdir(site)
         try:
+            os.environ['GITHUB_OUTPUT'] = str(t / 'out')
             sync.main(org); first = org.repos[7]
+            self.assertIn('more=true', (t / 'out').read_text())
+            os.environ.pop('GITHUB_OUTPUT')
             self.assertIn(f'/{first}@main/distributed/', (site / 'p.html').read_text())
             sync.main(org); second = org.repos[7]
             renamed = (site / 'p.html').read_text()
