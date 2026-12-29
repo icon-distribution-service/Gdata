@@ -19,5 +19,37 @@
     "algebrahelper/algebrahelper@8e5a5b1d2b14aaf641c716af947c57609f52cf55": "/distributed/946e0ae36bc21311/",
     "angrybirds-s4uk/angrybirdschrome-source-html5": "/distributed/0761f0ce3061fb22/",
     "ant9012/emu-updated": "/distributed/94f77fa8e66123aa/"
+  },
+  "repos": {
+    "1516320351": {
+      "name": "Gdata2",
+      "previous": [
+        "Gdata2"
+      ],
+      "bytes": 0,
+      "sources": []
+    },
+    "1516320515": {
+      "name": "Gdata3",
+      "previous": [
+        "Gdata3"
+      ],
+      "bytes": 0,
+      "sources": []
+    },
+    "1516320714": {
+      "name": "Gdata4",
+      "previous": [
+        "Gdata4"
+      ],
+      "bytes": 0,
+      "sources": []
+    }
+  },
+  "identity": {
+    "owner": "icon-distribution-service",
+    "repo": "gdata",
+    "previous_owners": [],
+    "previous_repos": []
   }
 }
