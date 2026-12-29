@@ -636,5 +636,37 @@
       "n-gon/lib/randomColor.min.js",
       "n-gon/style.css"
     ]
+  ],
+  "wnasmile/lamar": [
+    "bf8ff775baa0b9d6e530315b2553db29093bca5a",
+    [
+      "adventure-drivers",
+      "bacon-may-die",
+      "bad-ice-cream",
+      "bad-ice-cream-2",
+      "bad-ice-cream-3",
+      "basketbros-io",
+      "bobtherobber2",
+      "btd5/btd5.swf",
+      "circlo",
+      "death-run-3d",
+      "dragon-vs-bricks",
+      "draw-the-hill",
+      "drift-boss",
+      "evil-glitch",
+      "protektor",
+      "retro-bowl",
+      "rolly-vortex",
+      "rooftop-snipers",
+      "snowbattle",
+      "tunnel-rush",
+      "wordle/build/bundle.css",
+      "wordle/build/bundle.js",
+      "wordle/global.css",
+      "wordle/img/logo_192x192.png",
+      "wordle/img/logo_32x32.png",
+      "wordle/js/main.js",
+      "wordle/manifest.json"
+    ]
   ]
 }
