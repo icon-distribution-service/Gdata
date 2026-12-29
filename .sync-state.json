@@ -1418,5 +1418,12 @@
       "",
       "loader.js"
     ]
+  ],
+  "bubblfan/emu": [
+    "7bf5cbb0b94866568d2aaa1fd42ebb5acd517e0d",
+    [
+      "",
+      "loader.js"
+    ]
   ]
 }
