@@ -1403,5 +1403,13 @@
       "pibby",
       "twiddlefinger"
     ]
+  ],
+  "web-ports/slendytubbies": [
+    "efd9ef91acd1282a9ec4cae5bfd2fadc4f9f07ce",
+    [
+      "1",
+      "2",
+      "2d"
+    ]
   ]
 }
