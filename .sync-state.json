@@ -1247,5 +1247,14 @@
       "TemplateData/UnityProgress.js",
       "TemplateData/style.css"
     ]
+  ],
+  "wasm-rip/helltaker-web": [
+    "78a5a7f72e52053847f9b46e466c6d87f2ae7809",
+    [
+      "helltakerweb",
+      "helltakerweb/Build",
+      "helltakerweb/TemplateData/favicon.ico",
+      "helltakerweb/TemplateData/style.css"
+    ]
   ]
 }

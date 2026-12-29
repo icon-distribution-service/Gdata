@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T22:49:37Z",
+  "updated": "2026-12-29T22:49:44Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -75,7 +75,8 @@
     "shayderrr/newports@501858e7d2d24dad4467463cdad972db0b19cd37": "/distributed/f828ec95d41e86b7/",
     "st39/sdk": "/distributed/8c80f93f43e29bd1/",
     "stinkalistic/junk": "/distributed/f4a2405cec251e48/",
-    "vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9": "/distributed/36eae1913773607b/"
+    "vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9": "/distributed/36eae1913773607b/",
+    "wasm-rip/helltaker-web": "/distributed/a3821e111b1fa43c/"
   },
   "repos": {
     "1516576790": {
@@ -137,7 +138,7 @@
     "1517291632": {
       "name": "d9bbe2248aa63ba7",
       "previous": [],
-      "bytes": 4029248934,
+      "bytes": 4222258496,
       "sources": [
         "bubbls/ruffle@1520d90d7b2994737acd8f7a633d018f63c22ca7",
         "bodrumkat/hardes1",
@@ -169,7 +170,8 @@
         "shayderrr/newports@501858e7d2d24dad4467463cdad972db0b19cd37",
         "st39/sdk",
         "stinkalistic/junk",
-        "vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9"
+        "vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9",
+        "wasm-rip/helltaker-web"
       ]
     }
   },
