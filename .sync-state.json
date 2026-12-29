@@ -1007,5 +1007,16 @@
       "fullapi.js",
       "gameapi.js"
     ]
+  ],
+  "bubbls/ruffle@cffc5228787a33d303fc45db671a9dd7de905fd5": [
+    "cffc5228787a33d303fc45db671a9dd7de905fd5",
+    [
+      "icecheck.js",
+      "icestyle.css",
+      "icewasm.js",
+      "mainice.js",
+      "office.js",
+      "regisice.js"
+    ]
   ]
 }
