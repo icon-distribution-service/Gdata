@@ -1523,5 +1523,19 @@
       "newgames/houseofhazards/UnityLoader.js",
       "newgames/houseofhazards/build.json"
     ]
+  ],
+  "google/filament": [
+    "4ba9a34739acd325f3fad13cbd5fde3ca8b33eac",
+    [
+      "Filament.html",
+      "Filament.md.html"
+    ]
+  ],
+  "greeniyt/man": [
+    "6bd1ed41d06061c1fbe0fa04d181e2241264de0e",
+    [
+      "3main.min.js",
+      "html5.gamedistribution.com/rvvASMiM/3d11dfed72a04e00ae9a43ab3fd49bd6"
+    ]
   ]
 }
