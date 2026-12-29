@@ -5,13 +5,18 @@ redir.json maps each source to its generated folder. A URL is rewritten only
 once its target really exists here, so a failed source keeps working upstream.
 """
 import json, os, re, secrets, shutil, subprocess, tempfile, time
+from urllib.parse import unquote
 
 OWNER, REPO = 'icon-distribution-service', 'gdata'
 GIT_BASE = os.environ.get('GIT_BASE', 'https://github.com')
 MAX_FILE = 99 * 1024 * 1024                      # GitHub rejects 100 MB
-MAX_RUN = int(os.environ.get('MAX_RUN_BYTES', 3 * 1024**3 // 2))
+PUSH_BYTES = 800 * 1024**2                       # stay well under GitHub's 2 GB push limit
+DEADLINE = time.time() + 60 * int(os.environ.get('MAX_MINUTES', 320))
+MIN_FREE = int(os.environ.get('MIN_FREE_BYTES', 3 * 1024**3))  # runner disk headroom
+pending = 0
 PUSH = os.environ.get('NO_PUSH') != '1'
-TEXT = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.xml', '.svg', '.txt')
+TEXT = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.xml', '.svg', '.txt',
+        '.framework', '.asset', '.html-a')
 # source repo -> fixed destination ('' = repo root) or redir.json key
 FIXED = {'freebuisness/assets': ('', None), 'freebuisness/html': (None, 'html'),
          'freebuisness/covers': (None, 'covers')}
@@ -42,7 +47,7 @@ def parse(m):
     key = f'{owner}/{repo}'
     if ref and ref.lower() not in ('main', 'master', 'head', 'latest') and owner != 'freebuisness':
         key += '@' + ref
-    return key, (m['path'] or '').strip('/')
+    return key, unquote(m['path'] or '').strip('/')
 
 def text_files():
     for p in git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0'):
@@ -52,8 +57,8 @@ def text_files():
 
 def read(p):
     try:
-        with open(p, encoding='utf-8', newline='') as f: return f.read()
-    except (OSError, UnicodeDecodeError): return None
+        with open(p, encoding='utf-8', errors='surrogateescape', newline='') as f: return f.read()
+    except OSError: return None
 
 HOSTS = ('jsdelivr', 'githubusercontent', 'githack', 'statically', '.github.io')
 
@@ -79,13 +84,32 @@ def select(tree, paths):
         elif '/' in p and p.rsplit('/', 1)[0] in dirs: pre.append(p.rsplit('/', 1)[0] + '/')
     return out | {f for f in tree if f.startswith(tuple(pre))} if pre else out
 
+def out_of_room():
+    return time.time() > DEADLINE or shutil.disk_usage('.').free < MIN_FREE
+
 def commit(msg):
+    global pending
+    pending = 0
     git('add', '-A', '--sparse')
     if subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode == 0: return
     git('commit', '-qm', msg)
-    if PUSH: git('push', '-q', 'origin', 'HEAD')
+    if PUSH:
+        git('push', '-q', 'origin', 'HEAD')
+        git('sparse-checkout', 'reapply')        # drop pushed binaries from disk
 
-def mirror(key, dest, paths, state, budget):
+def unchanged(key, paths, state):
+    """Already synced at the current commit: decided without downloading anything."""
+    name, _, ref = key.partition('@')
+    old = state.get(key)
+    if not old or old[1] != sorted(paths): return False
+    if re.fullmatch(r'[0-9a-f]{40}', ref): return old[0] == ref
+    try: out = git('ls-remote', f'{GIT_BASE}/{name}.git', ref or 'HEAD')
+    except subprocess.CalledProcessError: return False
+    return out.split('\t')[0] == old[0]
+
+def mirror(key, dest, paths, state):
+    global pending
+    if unchanged(key, paths, state): return 0
     name, _, ref = key.partition('@')
     tmp = tempfile.mkdtemp()
     try:
@@ -117,7 +141,7 @@ def mirror(key, dest, paths, state, budget):
             need.append(f)
         used, done = 0, True
         for i in range(0, len(need), 200):
-            if used >= budget: done = False; break
+            if out_of_room(): done = False; break
             batch = need[i:i + 200]
             git('--literal-pathspecs', 'checkout', '-q', sha, '--pathspec-from-file=-',
                 '--pathspec-file-nul', cwd=tmp, inp='\0'.join(batch))
@@ -127,7 +151,9 @@ def mirror(key, dest, paths, state, budget):
                 if size > MAX_FILE: print(f'  too large, left upstream: {key}/{f}'); continue
                 os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
                 shutil.copyfile(src, out)
-                man[f] = tree[f]; used += size
+                man[f] = tree[f]; used += size; pending += size
+                if pending >= PUSH_BYTES:
+                    save(man_path, man); commit(f'Sync {key} (part)')
         save(man_path, man)
         if done: state[key] = stamp
         return used
@@ -144,7 +170,8 @@ def rewrite(sources):
         # Not mirrored (skipped, too large, or missing) -> leave the original URL.
         if not (local in files or (local in dirs and key in complete)):
             if path or key not in complete: return m[0]
-        tail = os.path.join(dest, path) if path else dest
+        orig = (m['path'] or '').strip('/')            # keep %20 etc. as written
+        tail = os.path.join(dest, orig) if orig else dest
         if (m['path'] or '').endswith('/') and tail and not tail.endswith('/'): tail += '/'
         if m['jsd']: return f'https://cdn.jsdelivr.net/gh/{OWNER}/{REPO}@main/{tail}'
         if m['raw']: return f'https://raw.githubusercontent.com/{OWNER}/{REPO}/main/{tail}'
@@ -158,7 +185,7 @@ def rewrite(sources):
         if old is None or not any(h in old for h in HOSTS): continue
         new = URL.sub(sub, old)
         if new != old:
-            with open(p, 'w', encoding='utf-8', newline='') as f: f.write(new)
+            with open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f: f.write(new)
             n += 1
     print('rewrote', n, 'files')
 
@@ -166,22 +193,24 @@ def main():
     redir = load('redir.json', {})
     state = load('.sync-state.json', {})
     ids = redir.setdefault('sources', {})
-    want, budget, ok = wanted_paths(), MAX_RUN, {}
+    want, ok = wanted_paths(), {}
     # Keep syncing sources whose URLs were already rewritten on an earlier run.
     seen = load('.sync/wanted.json', {})
-    for k, v in seen.items(): want.setdefault(k, set()).update(v)
+    for k, v in seen.items(): want.setdefault(k, set()).update(unquote(x) for x in v)
     save('.sync/wanted.json', {k: sorted(v) for k, v in sorted(want.items())})
-    for key in sorted(want, key=lambda k: (k not in FIXED, k)):
+    # Never-synced first, most-referenced first, so reruns go straight to what is missing.
+    for key in sorted(want, key=lambda k: (k in state, k not in FIXED, -len(want[k]), k)):
         fixed, legacy = FIXED.get(key, (None, None))
         if fixed is not None: dest = fixed
         else:
             route = (redir.get(legacy) if legacy else ids.get(key)) or f'/distributed/{secrets.token_hex(8)}/'
             dest = route.strip('/')
-        if budget <= 0: print('run budget reached; the rest syncs next run'); break
-        try: used = mirror(key, dest, want[key], state, budget)
+        if out_of_room():
+            if key in state and (fixed == '' or ids.get(key) or redir.get(legacy or '')): ok[key] = dest
+            continue
+        try: used = mirror(key, dest, want[key], state)
         except (subprocess.CalledProcessError, OSError) as e:
             print(f'{key}: skipped ({(getattr(e, "stderr", "") or str(e)).strip()[:200]})'); continue
-        budget -= used
         if dest:
             if legacy: redir[legacy] = f'/{dest}/'
             else: ids[key] = f'/{dest}/'
@@ -192,6 +221,7 @@ def main():
     ok['_complete'] = {k: set(want[k]) for k in ok if k != '_complete' and k in state}
     rewrite(ok)
     commit('Point URLs at Gdata folders')
+    print(f'{len(set(want) - set(state))} of {len(want)} sources still to sync')
 
 if __name__ == '__main__':
     main()

@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      # The repo is several GB: fetch only text files and the mirrored folders.
+      # The repo is several GB: fetch only files that can contain URLs.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -31,7 +31,9 @@ jobs:
             *.xml
             *.svg
             *.txt
-            /distributed/
+            *.framework
+            *.asset
+            *.html-a
             /scripts/
           sparse-checkout-cone-mode: false
 
