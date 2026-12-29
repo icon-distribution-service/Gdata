@@ -1299,5 +1299,13 @@
       "challenges",
       "x3m"
     ]
+  ],
+  "bubbls/cheesechomp@7adf6b379977b88fe2becd36070c546d462f1eec": [
+    "7adf6b379977b88fe2becd36070c546d462f1eec",
+    [
+      "Build",
+      "Build/CheeseChompers3dWebUpdate.loader.js",
+      "TemplateData/styles.css"
+    ]
   ]
 }
