@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T22:58:46Z",
+  "updated": "2026-12-29T23:00:51Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -95,7 +95,8 @@
     "ugbontop/ugs-soniccd": "/distributed/2cd6dba7f968de59/",
     "usheje883-maker/60-seconds-webport": "/distributed/dc2a3f6e85d5f4c8/",
     "waycrosspublicmedia/fnfmods": "/distributed/c3ad65957e0a2da8/",
-    "web-ports/slendytubbies": "/distributed/8b5814f344f97be8/"
+    "web-ports/slendytubbies": "/distributed/8b5814f344f97be8/",
+    "ap-math-class/emu": "/distributed/ebfca54d979b4bbe/"
   },
   "repos": {
     "1516576790": {
@@ -198,7 +199,7 @@
     "1517306138": {
       "name": "66065edb88993922",
       "previous": [],
-      "bytes": 2085877989,
+      "bytes": 2366888059,
       "sources": [
         "whyisthisnotavalable/image-yy",
         "bubblfan/sprunki",
@@ -216,7 +217,8 @@
         "ugbontop/ugs-soniccd",
         "usheje883-maker/60-seconds-webport",
         "waycrosspublicmedia/fnfmods",
-        "web-ports/slendytubbies"
+        "web-ports/slendytubbies",
+        "ap-math-class/emu"
       ]
     }
   },
