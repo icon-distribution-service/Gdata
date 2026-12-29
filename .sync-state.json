@@ -1502,5 +1502,12 @@
       "html5/fireboy-and-watergirl-3/play/bower_components/requirejs/require.js",
       "html5/fireboy-and-watergirl-3/play/version.js"
     ]
+  ],
+  "galaxyking16/d": [
+    "b0e9cc519abfedadc214dd46fe7cdf21c8ba93b3",
+    [
+      "gs",
+      "gs/Build/864872d3e8c17c58e54028c101dae7a5.data.br"
+    ]
   ]
 }
