@@ -1544,5 +1544,12 @@
       "examples/unity/TemplateData/UnityProgress.js",
       "examples/unity/TemplateData/style.css"
     ]
+  ],
+  "illusiontba/react-ruffle@f37551ff7c55cc61002445a0f1e334742f6832e4": [
+    "f37551ff7c55cc61002445a0f1e334742f6832e4",
+    [
+      "public/swf/8BallPool.swf",
+      "public/swf/Bloxors.swf"
+    ]
   ]
 }
