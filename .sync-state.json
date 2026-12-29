@@ -1018,5 +1018,16 @@
       "office.js",
       "regisice.js"
     ]
+  ],
+  "bubbls/ugs-file-encryption": [
+    "3d64759cb35b901b5f982ce9da2db9053a9948f7",
+    [
+      "485863_tta3_secure.swf",
+      "596354_roulette.swf",
+      "Bloons_Tower_Defense_3.swf",
+      "MaD2.swf",
+      "Pac-Man World ",
+      "bloons-tower-defense-1.swf"
+    ]
   ]
 }
