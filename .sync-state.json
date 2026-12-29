@@ -108,5 +108,25 @@
       "game-recovery/rom-696.zip",
       "game-recovery/they-are-coming.wasm"
     ]
+  ],
+  "freebuisness/covers": [
+    "277eb7b065d4fd396df8f4037bdf116bf2cd78ea",
+    []
+  ],
+  "freebuisness/html": [
+    "2e99bc5f2c5d67e26311675668ccba5c242eeeb9",
+    []
+  ],
+  "234sd4w5w45wers5tr-645758574456456/435345345346": [
+    "d5f4db40e5a295a2ac94af2773888eb2c99b467f",
+    [
+      "css/fonts.css",
+      "css/style3.css",
+      "images/logo.png",
+      "js/app-new-gm.js",
+      "js/loader.js",
+      "js/window.js",
+      "manifest.json"
+    ]
   ]
 }
