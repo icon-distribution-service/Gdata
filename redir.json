@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T22:48:07Z",
+  "updated": "2026-12-29T22:48:13Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -64,7 +64,8 @@
     "tty67hlt6jf6/j": "/distributed/a595d9a3ddc850ab/",
     "waycrosspublicmedia/fnf": "/distributed/432e8d393cf42f97/",
     "awaiblecomponent/575": "/distributed/9b844b2003b9ffde/",
-    "bubblfan/google-class": "/distributed/172ab81e63d8991b/"
+    "bubblfan/google-class": "/distributed/172ab81e63d8991b/",
+    "bubbls/ugs-assets@c8207b769940d128480c318e32b5d366a665db5b": "/distributed/c1a11b2f3dc77ffa/"
   },
   "repos": {
     "1516576790": {
@@ -126,7 +127,7 @@
     "1517291632": {
       "name": "d9bbe2248aa63ba7",
       "previous": [],
-      "bytes": 3615088810,
+      "bytes": 3669046613,
       "sources": [
         "bubbls/ruffle@1520d90d7b2994737acd8f7a633d018f63c22ca7",
         "bodrumkat/hardes1",
@@ -147,7 +148,8 @@
         "tty67hlt6jf6/j",
         "waycrosspublicmedia/fnf",
         "awaiblecomponent/575",
-        "bubblfan/google-class"
+        "bubblfan/google-class",
+        "bubbls/ugs-assets@c8207b769940d128480c318e32b5d366a665db5b"
       ]
     }
   },

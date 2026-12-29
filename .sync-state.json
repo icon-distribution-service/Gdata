@@ -1148,5 +1148,14 @@
       "monster-tracks/webapp/index.js",
       "monster-tracks/webapp/source_min.js"
     ]
+  ],
+  "bubbls/ugs-assets@c8207b769940d128480c318e32b5d366a665db5b": [
+    "c8207b769940d128480c318e32b5d366a665db5b",
+    [
+      "highway racer 2/Build/game.data.unityweb",
+      "highway racer 2/Build/game.framework.js.unityweb",
+      "highway racer 2/Build/game.loader.js",
+      "highway racer 2/Build/game.wasm.unityweb"
+    ]
   ]
 }
