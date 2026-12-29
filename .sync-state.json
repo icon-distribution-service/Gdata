@@ -570,5 +570,38 @@
       "weapon-craft-run",
       "wheel-scale"
     ]
+  ],
+  "bubblfan/cg-rip": [
+    "151f9126d2ccb6b81dc0f93155e305900d423d5c",
+    [
+      "bank-robbery",
+      "bank-robbery-3",
+      "bit-gun-io",
+      "boom-slingers-reboom",
+      "buildnow-gg",
+      "cg-fc-24",
+      "count-masters-stickman-games",
+      "dalgona-candy-honeycomb-cookie",
+      "fortzone-battle-royale",
+      "growden.io",
+      "growden.io/StreamingAssets",
+      "growden.io/StreamingAssets/aa17z53627584/WebGL",
+      "hammer-2",
+      "highway-racer",
+      "highway-racer-2",
+      "hula-hoop-race",
+      "jelly-restaurant",
+      "layers-roll",
+      "lazy-jumper",
+      "man-runner-2048",
+      "pottery-master",
+      "shovel-3d",
+      "sky-riders",
+      "space-waves",
+      "steal-brainrot-online",
+      "stickman-and-guns",
+      "super-star-car",
+      "traffic-rider"
+    ]
   ]
 }
