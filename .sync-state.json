@@ -128,5 +128,16 @@
       "js/window.js",
       "manifest.json"
     ]
+  ],
+  "3dcrazycattle/jride2": [
+    "6aa843be765438f1035d1f93680330a6ba28e014",
+    [
+      "",
+      "css/styles.css",
+      "engine/phaser-3.24.1.min.js",
+      "game3.js",
+      "h5Sdk.js",
+      "img/HB_ic_rotateScreen.png"
+    ]
   ]
 }
