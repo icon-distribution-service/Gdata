@@ -1238,5 +1238,14 @@
       "stickslasher/TemplateData/favicon.ico",
       "stickslasher/TemplateData/style.css"
     ]
+  ],
+  "vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9": [
+    "6b7c2b9167b592528b221428414e63f06c4640b9",
+    [
+      "Build/SnowRider3D-gd-1.json",
+      "Build/UnityLoader.js",
+      "TemplateData/UnityProgress.js",
+      "TemplateData/style.css"
+    ]
   ]
 }
