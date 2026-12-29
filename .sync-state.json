@@ -1256,5 +1256,14 @@
       "helltakerweb/TemplateData/favicon.ico",
       "helltakerweb/TemplateData/style.css"
     ]
+  ],
+  "waycrosspublicmedia/waycrosspublicmedia.github.io": [
+    "155005f1bd737dab1ff21649e33d0d74b7d3a02d",
+    [
+      "17bucks",
+      "aethos",
+      "bop",
+      "lobotomy"
+    ]
   ]
 }
