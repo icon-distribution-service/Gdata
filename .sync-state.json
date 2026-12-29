@@ -668,5 +668,32 @@
       "wordle/js/main.js",
       "wordle/manifest.json"
     ]
+  ],
+  "taskmaster773/google-class": [
+    "60509e8164a239d3285f7700518d7b5c6a396cb8",
+    [
+      "Pac-Man World ",
+      "Pac-Man World 2 ",
+      "a-game-black-hole",
+      "bart-blast",
+      "brawl-3d",
+      "coreball/coreball-1.js",
+      "coreball/coreball-2.js",
+      "coreball/coreball.css",
+      "escaperoad2/random3.js",
+      "impossiblequiz.swf",
+      "melon-playground",
+      "ngr.swf",
+      "shapezio",
+      "shredsauce",
+      "swf/roadoffury.swf",
+      "swordsandsandals2.swf",
+      "temple-run-2",
+      "temple-run-2/appmanifest.json",
+      "temple-run-2/bundle.js",
+      "temple-run-2/global.css",
+      "temple-run-2/img/og-icon.png",
+      "waterworks"
+    ]
   ]
 }
