@@ -972,5 +972,17 @@
       "boxsw.js",
       "boxwasm.js"
     ]
+  ],
+  "bubbls/ruffle@58d9d25357dc8597da2691dc003f35c4ca25ac65": [
+    "58d9d25357dc8597da2691dc003f35c4ca25ac65",
+    [
+      "apap.css",
+      "bluemin.js",
+      "draw.js",
+      "ease.js",
+      "jq.js",
+      "moto3.js",
+      "napem.js"
+    ]
   ]
 }
