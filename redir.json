@@ -29,7 +29,9 @@
   "repos": {
     "1516576790": {
       "name": "d525df6307bccdcc",
-      "previous": [],
+      "previous": [
+        "d525df6307bccdcc"
+      ],
       "bytes": 9657280965,
       "sources": [
         "bubbls/youtube-playables",
@@ -40,7 +42,9 @@
     },
     "1516717572": {
       "name": "fc084e0ab2c5da25",
-      "previous": [],
+      "previous": [
+        "fc084e0ab2c5da25"
+      ],
       "bytes": 0,
       "sources": []
     }
