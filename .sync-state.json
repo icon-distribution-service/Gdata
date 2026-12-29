@@ -1467,5 +1467,19 @@
       "587840_awesomeTanks.swf",
       "599993_dingo.swf"
     ]
+  ],
+  "bubbls/ugs-file-encryption@f1bb03077f21f17329d380dd6b5630509328c399": [
+    "f1bb03077f21f17329d380dd6b5630509328c399",
+    [
+      "Cooking Mama ",
+      "Cooking Mama 2 - Dinner with Friends "
+    ]
+  ],
+  "bubbls/ugss@47402aa6cc2cdf16a607f0fcd155fcbea187ad93": [
+    "47402aa6cc2cdf16a607f0fcd155fcbea187ad93",
+    [
+      "firebase-analytics-compat.js",
+      "firebase-app-compat.js"
+    ]
   ]
 }
