@@ -1166,5 +1166,14 @@
       "Red Ball 4 Vol.2 - Definitive Edition.swf",
       "Red Ball 4 Vol.3 - Definitive Edition.swf"
     ]
+  ],
+  "gn-math/assets@51462750d29b68ac1e33887c1bf13d9c478d5ead": [
+    "51462750d29b68ac1e33887c1bf13d9c478d5ead",
+    [
+      "198",
+      "198/Build/WEB1.2.1.data.unityweb",
+      "198/Build/WEB1.2.1.wasm.code.unityweb",
+      "198/Build/WEB1.2.1.wasm.framework.unityweb"
+    ]
   ]
 }
