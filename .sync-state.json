@@ -1157,5 +1157,14 @@
       "highway racer 2/Build/game.loader.js",
       "highway racer 2/Build/game.wasm.unityweb"
     ]
+  ],
+  "bubbls/ugs-file-encryption@083a486880746c027bc1c62d685c7b3052a90bc5": [
+    "083a486880746c027bc1c62d685c7b3052a90bc5",
+    [
+      "Red Ball - Definitive Edition.swf",
+      "Red Ball 2 - Definitive Edition.swf",
+      "Red Ball 4 Vol.2 - Definitive Edition.swf",
+      "Red Ball 4 Vol.3 - Definitive Edition.swf"
+    ]
   ]
 }
