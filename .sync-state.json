@@ -1040,5 +1040,15 @@
       "games/parking-fury-3d-main/parking-fury-3d-main",
       "games/smash-karts-main/smash-karts-main"
     ]
+  ],
+  "bubblfan/bl": [
+    "4bbb440dc3e51a8cd135fdbdd64f027f689866bc",
+    [
+      "Build",
+      "ServiceWorker.js",
+      "TemplateData/favicon.ico",
+      "TemplateData/style.css",
+      "manifest.webmanifest"
+    ]
   ]
 }
