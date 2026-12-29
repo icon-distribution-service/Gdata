@@ -221,5 +221,12 @@
     [
       "papaspancakeria.swf"
     ]
+  ],
+  "algebrahelper/algebrahelper@8e5a5b1d2b14aaf641c716af947c57609f52cf55": [
+    "8e5a5b1d2b14aaf641c716af947c57609f52cf55",
+    [
+      "games/html5/fireboy-and-watergirl-2/play/assets/styles/main.css",
+      "games/html5/fireboy-and-watergirl-2/play/bower_components/requirejs/require.js"
+    ]
   ]
 }

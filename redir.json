@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T07:28:39Z",
+  "updated": "2026-12-29T07:28:43Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -15,6 +15,7 @@
     "abdess/retroarch_system@5f96368f6dbad5851cdb16a5041fefec4bdcd305": "/distributed/d101b5fee01ef44b/",
     "akevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1": "/distributed/669114f419e54d8c/",
     "alexboops/feed-and-grow-port": "/distributed/32378e86c7e24ef7/",
-    "alexopedia/papaspancakeria": "/distributed/c0d4256f19bfcee3/"
+    "alexopedia/papaspancakeria": "/distributed/c0d4256f19bfcee3/",
+    "algebrahelper/algebrahelper@8e5a5b1d2b14aaf641c716af947c57609f52cf55": "/distributed/946e0ae36bc21311/"
   }
 }
