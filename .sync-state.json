@@ -908,5 +908,19 @@
       "8",
       "x3m-2"
     ]
+  ],
+  "ov464534asa4rb/786132": [
+    "51d21da0643e5b846f5636ae910bb2b7cb6a9967",
+    [
+      "",
+      "appmanifest.json",
+      "icons/icon-256.png",
+      "icons/icon-512.png",
+      "scripts/main.js",
+      "scripts/offlineclient.js",
+      "scripts/register-sw.js",
+      "scripts/supportcheck.js",
+      "style.css"
+    ]
   ]
 }
