@@ -695,5 +695,30 @@
       "temple-run-2/img/og-icon.png",
       "waterworks"
     ]
+  ],
+  "waycrosspublicmedia/whatver": [
+    "f7553d10209f816c80ea9b8fb4e2342fc9750777",
+    [
+      "catconnection",
+      "catgunner",
+      "chiipuz",
+      "groongroon",
+      "jumpjousts",
+      "jumpjousts2",
+      "krabbykatch",
+      "love-letters",
+      "nextyou",
+      "rigbmx/rigbmx-en-290817",
+      "rigbmx2",
+      "spongebob-landho",
+      "spongebob-landho/jsembed.js",
+      "spongebob-run",
+      "spongebob-sizzle",
+      "spongebob-stacker",
+      "spongebob-tasty",
+      "spongebob-thekahrahtaysquid",
+      "spongebob-weresquirrel",
+      "underwheels"
+    ]
   ]
 }
