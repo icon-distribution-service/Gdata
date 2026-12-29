@@ -1274,5 +1274,14 @@
       "outside",
       "outside/renpy.wasm"
     ]
+  ],
+  "whyisthisnotavalable/image-yy": [
+    "645dba280b357f1d2b6e73147dd40f62edb12f3e",
+    [
+      "Hotpot-removed.png",
+      "Hotpot6.png",
+      "MOSHED-2023-4-20-12-55-58-removebg-preview.png",
+      "omegafr.png"
+    ]
   ]
 }
