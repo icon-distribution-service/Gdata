@@ -1175,5 +1175,14 @@
       "198/Build/WEB1.2.1.wasm.code.unityweb",
       "198/Build/WEB1.2.1.wasm.framework.unityweb"
     ]
+  ],
+  "linkd1/g@e079e474647ea113968cdc140ca97380be6409af": [
+    "e079e474647ea113968cdc140ca97380be6409af",
+    [
+      "BANKROBBERY2/Build/BankRobbery2.framework.js.unityweb",
+      "BANKROBBERY2/Build/BankRobbery2.loader.js",
+      "BANKROBBERY2/Build/BankRobbery2.wasm.unityweb",
+      "BANKROBBERY2/TemplateData/style.css"
+    ]
   ]
 }
