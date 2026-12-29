@@ -865,5 +865,20 @@
       "UnityProgress.js",
       "style.css"
     ]
+  ],
+  "stinkalistic/ugs": [
+    "bc13cc7651ca3e238d734ba1e37964c3b8607071",
+    [
+      "MISC/brotato",
+      "MISC/endoparasitic2",
+      "MISC/postal",
+      "MISC/wolfenstein",
+      "ROMs/DOS",
+      "ROMs/re1/Resident",
+      "SWFs/463241_MeatBoyEasier.swf",
+      "SWFs/peggle",
+      "UNITY/saul/StreamingAssets",
+      "UNITY/treeshateyou"
+    ]
   ]
 }
