@@ -132,5 +132,34 @@ class SolidTest(unittest.TestCase):
         files = self.sync.git('ls-tree', '--name-only', 'HEAD', cwd=str(origin)).split()
         self.assertEqual(files, ['ours', 'theirs', 'x'])
 
+class PickTest(SolidTest):
+    def test_picks_small_games_in_name_order(self):
+        base = '<script src="https://cdn.jsdelivr.net/gh/o/{}@main/a.js"></script>'
+        repo(self.t, {'10.html': base.format('ten'), '1.html': base.format('one'),
+                      'b.html': '<title>Doge Clicker</title>' + base.format('doge'),
+                      'big.html': base.format('big')})
+        os.chdir(self.t)
+        class Org:
+            def tree(self, key): return {'a.js': 10**9 if key == 'o/big' else 10}
+        pick = self.sync.pick_games
+        self.assertEqual(list(pick(Org(), '', 50, 0)), ['o/one', 'o/ten', 'o/doge'])
+        self.assertEqual(list(pick(Org(), '1, doge clicker', 50, 0)), ['o/one', 'o/doge'])
+        self.assertEqual(list(pick(Org(), '', 50, 1)), ['o/one'])
+
+class ResetTest(SolidTest):
+    def test_reset_removes_mirrored_folder_and_restores_links(self):
+        repo(self.t, {'p.html': 'https://cdn.jsdelivr.net/gh/icon-distribution-service/gdata@main/distributed/abc/g.js '
+                                'https://icon-distribution-service.github.io/gdata/distributed/abc/i.html',
+                      'distributed/abc/g.js': 'g', 'keep.js': 'k'})
+        os.chdir(self.t); self.sync.PUSH = False
+        redir = {'repos': {}, 'sources': {'o/game': '/distributed/abc/'}}
+        self.sync.identify(redir)
+        self.sync.restore([self.sync.reset(redir)], redir, {}, ['.'])
+        self.assertEqual(pathlib.Path('p.html').read_text(),
+            'https://cdn.jsdelivr.net/gh/o/game/g.js https://o.github.io/game/i.html')
+        self.assertFalse(pathlib.Path('distributed/abc/g.js').exists())
+        self.assertTrue(pathlib.Path('keep.js').exists())
+        self.assertEqual(redir['sources'], {})
+
 if __name__ == '__main__':
     unittest.main()

@@ -9,6 +9,19 @@ on:
         description: Continue the last sync without renaming repos
         type: boolean
         default: false
+      games:
+        description: 'Only these games, e.g. 2048, 1, doge clicker (blank = any)'
+        default: ''
+      max_mb:
+        description: Skip games bigger than this many MB (0 = no limit)
+        default: '50'
+      limit:
+        description: Stop after this many games, in name order (0 = all that fit)
+        default: '0'
+      reset:
+        description: Delete mirrored folders in Gdata and point links back to the originals
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,6 +62,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GDATA_TOKEN }}
           CONTINUE: ${{ inputs.continuation }}
+          GAMES: ${{ inputs.games }}
+          MAX_MB: ${{ inputs.max_mb || '50' }}
+          LIMIT: ${{ inputs.limit || '0' }}
+          RESET: ${{ inputs.reset && !inputs.continuation }}
           PYTHONUNBUFFERED: '1'
         run: |
           test -n "$GH_TOKEN" || { echo "Add the GDATA_TOKEN secret first"; exit 1; }
@@ -63,4 +80,7 @@ jobs:
         if: steps.sync.outputs.more == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f continuation=true
+          GAMES: ${{ inputs.games }}
+          MAX_MB: ${{ inputs.max_mb || '50' }}
+          LIMIT: ${{ inputs.limit || '0' }}
+        run: gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f continuation=true -f games="$GAMES" -f max_mb="$MAX_MB" -f limit="$LIMIT"

@@ -73,6 +73,13 @@ class Org:
             time.sleep(2 ** attempt)
     def by_name(self, name): return self.call('GET', f'/repos/{ORG}/{name}')
     def by_id(self, rid): return self.call('GET', f'/repositories/{rid}')
+    def tree(self, key):
+        """{path: bytes} of a source without downloading it; None if unknown or too big to list."""
+        name, _, ref = key.partition('@')
+        try: t = self.call('GET', f'/repos/{name}/git/trees/{ref or "HEAD"}?recursive=1')
+        except urllib.error.URLError: return None
+        if not t or t.get('truncated'): return None
+        return {e['path']: e.get('size', 0) for e in t['tree'] if e['type'] == 'blob'}
     def rename(self, old, new): return self.call('PATCH', f'/repos/{ORG}/{old}', {'name': new})
     def create(self, name):
         body = {'name': name, 'private': False}
@@ -126,7 +133,9 @@ def restore(gone, redir, state, dirs):
             src, _, ref = key.partition('@')
             for name in {r['name'], *r['previous']}:
                 swaps.append((f'cdn.jsdelivr.net/gh/{ORG}/{name}@main/{folder}/',
-                              f'cdn.jsdelivr.net/gh/{src}@{ref or "main"}/'))
+                              f'cdn.jsdelivr.net/gh/{src}{"@" + ref if ref else ""}/'))
+                owner, _, project = src.partition('/')
+                swaps.append((f'{ORG}.github.io/{name}/{folder}/', f'{owner}.github.io/{project}/'))
                 swaps.append((f'raw.githubusercontent.com/{ORG}/{name}/main/{folder}/',
                               f'raw.githubusercontent.com/{src}/{ref or "HEAD"}/'))
     if not swaps: return
@@ -247,7 +256,7 @@ def unchanged(key, paths, state):
     except subprocess.CalledProcessError: return False
     return out.split('\t')[0] == old[0]
 
-def mirror(key, dest, paths, state, store='.', room=HARD):
+def mirror(key, dest, paths, state, store='.', room=HARD, whole=True):
     global pending
     if unchanged(key, paths, state): return 0
     name, _, ref = key.partition('@')
@@ -273,7 +282,7 @@ def mirror(key, dest, paths, state, store='.', room=HARD):
                 meta, path = line.split('\t', 1)
                 here[path] = meta.split()[1]
         need = []
-        for f in sorted(select(tree, {''} if dest == '' else paths)):
+        for f in sorted(select(tree, {''} if dest == '' and whole else paths)):
             if dest == '' and (f.startswith(('.', 'scripts/', 'tests/', 'distributed/')) or f == 'redir.json'):
                 continue
             if man.get(f) == tree[f]: continue
@@ -323,8 +332,8 @@ def rewrite(sources, complete, dirs):
         files, folders = index[d]
         local = os.path.join(dest, path).rstrip('/')
         # Not mirrored (skipped, too large, or missing) -> leave the original URL.
-        if not (local in files or (local in folders and key in complete)):
-            if path or key not in complete: return m[0]
+        if not (local in files or (local in folders and path in complete.get(key, ()))):
+            if path or path not in complete.get(key, ()): return m[0]
         orig = (m['path'] or '').strip('/')            # keep %20 etc. as written
         tail = os.path.join(dest, orig) if orig else dest
         if (m['path'] or '').endswith('/') and tail and not tail.endswith('/'): tail += '/'
@@ -344,6 +353,46 @@ def rewrite(sources, complete, dirs):
         print('rewrote', n, 'files')
         commit('Point URLs at Gdata folders', root)
 
+def pick_games(org, terms, max_mb, limit):
+    """HTML pages in name order that match and fit the size; returns their sources in that order."""
+    norm = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
+    natural = lambda p: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', os.path.basename(p).lower())]
+    terms = [norm(t) for t in terms.split(',') if norm(t)]
+    want, trees, count = {}, {}, 0
+    for p in sorted((p for p in text_files() if p.lower().endswith(('.html', '.htm'))), key=natural):
+        if limit and count >= limit: break
+        text = read(p) or ''
+        title = re.search(r'<title>(.*?)</title>', text, re.I | re.S)
+        names = [norm(os.path.splitext(os.path.basename(p))[0]), norm(title[1] if title else '')]
+        # Numbers must match exactly, so "1" does not pick 10 or 2048-1.
+        if terms and not any(t == n or (not t.isdigit() and t in n) for t in terms for n in names): continue
+        refs = {}
+        for m in urls_in(text):
+            hit = parse(m)
+            if hit: refs.setdefault(hit[0], set()).add(hit[1])
+        if not refs: continue
+        if max_mb:
+            total = 0
+            for key, paths in refs.items():
+                if key not in trees: trees[key] = org.tree(key)
+                if trees[key] is None: total = None; break
+                total += sum(trees[key][f] for f in select(trees[key], paths))
+            if total is None or total > max_mb * 1024**2: continue
+        count += 1
+        print(f'picked {p}')
+        for key, paths in refs.items(): want.setdefault(key, set()).update(paths)
+    return want
+
+def reset(redir):
+    """Forget everything mirrored into the main repo; returns it in the shape restore() takes."""
+    stored = {k for r in redir['repos'].values() for k in r['sources']}
+    keys = [k for k in redir['sources'] if k not in stored and k not in FIXED]
+    for key in keys:
+        folder = redir['sources'][key].strip('/')
+        git('rm', '-r', '-q', '--cached', '--sparse', '--ignore-unmatch', '--', folder)
+        shutil.rmtree(folder, ignore_errors=True)
+    return {'name': REPO, 'previous': redir['identity']['previous_repos'], 'sources': keys}
+
 def main(org=None, opener=clone):
     org = org or (Org() if os.environ.get('GH_TOKEN') else None)
     redir = load('redir.json', {})
@@ -360,12 +409,23 @@ def main(org=None, opener=clone):
     for rid, d in where.items(): size[d] = repos[rid]['bytes']
     dirs = ['.', *where.values()]
     fix_renamed(redir, dirs)
+    if os.environ.get('RESET') == 'true':
+        gone.append(reset(redir))
+        state.clear(); save('.sync/wanted.json', {})
     restore(gone, redir, state, dirs)
+    save('.sync-state.json', state)
 
-    want, ok = wanted_paths(dirs), {}
+    games = os.environ.get('GAMES', '')
+    max_mb, limit = int(os.environ.get('MAX_MB') or 0), int(os.environ.get('LIMIT') or 0)
+    picking = bool(games or max_mb or limit)
+    ok = {}
+    want = pick_games(org, games, max_mb, limit) if picking else wanted_paths(dirs)
+    order = {k: i for i, k in enumerate(want)}
     before, copied = set(state), 0
     # Keep syncing sources whose URLs were already rewritten on an earlier run.
     for k, v in load('.sync/wanted.json', {}).items(): want.setdefault(k, set()).update(unquote(x) for x in v)
+    if picking:                                        # plus the pages and covers themselves
+        for k in ('freebuisness/html', 'freebuisness/covers'): want.setdefault(k, set())
     save('.sync/wanted.json', {k: sorted(v) for k, v in sorted(want.items())})
     home = {k: rid for rid, r in repos.items() for k in r['sources']}
 
@@ -384,7 +444,7 @@ def main(org=None, opener=clone):
         return rid, d
 
     # Never-synced first, most-referenced first, so reruns go straight to what is missing.
-    for key in sorted(want, key=lambda k: (k in state, k not in FIXED, -len(want[k]), k)):
+    for key in sorted(want, key=lambda k: (k in state, order.get(k, -1) if picking else k not in FIXED, -len(want[k]), k)):
         fixed, legacy = FIXED.get(key, (None, None))
         if fixed is not None: dest = fixed
         else:
@@ -398,7 +458,7 @@ def main(org=None, opener=clone):
         if out_of_room():
             if key in state: ok[key] = dest, name, d
             continue
-        try: used = mirror(key, dest, want[key], state, d, max(HARD - size[d], 0))
+        try: used = mirror(key, dest, want[key], state, d, max(HARD - size[d], 0), whole=not picking)
         except (subprocess.CalledProcessError, OSError) as e:
             print(f'{key}: skipped ({(getattr(e, "stderr", "") or str(e)).strip()[:200]})'); continue
         size[d] += used; copied += used
@@ -414,7 +474,7 @@ def main(org=None, opener=clone):
             if d != '.': commit(f'Sync {key}', d)        # content first, then the index
         save('redir.json', redir); save('.sync-state.json', state)
         if used: commit(f'Sync {key}')
-    rewrite(ok, {k for k in ok if k in state}, dirs)
+    rewrite(ok, {k: want[k] for k in ok if k in state}, dirs)
     commit('Update index')
     left = len(set(want) - set(state))
     print(f'{left} of {len(want)} sources still to sync')
