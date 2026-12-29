@@ -6,6 +6,7 @@
     "js/app-new-gm.js",
     "js/loader.js",
     "js/window.js",
+    "languages.json",
     "manifest.json"
   ],
   "3dcrazycattle/jride2": [
@@ -50,7 +51,7 @@
     "storage/js/cloak.js"
   ],
   "abdess/retroarch_system@5f96368f6dbad5851cdb16a5041fefec4bdcd305": [
-    "Sony%20-%20PlayStation/scph5501.bin"
+    "Sony - PlayStation/scph5501.bin"
   ],
   "akevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1": [
     "backrooms/Build/UnityLoader.js",
@@ -87,12 +88,12 @@
     "loader.js"
   ],
   "ap-math-class/exams": [
-    "gb/Castlevania%20-%20Harmony%20of%20Dissonance%20",
+    "gb/Castlevania - Harmony of Dissonance ",
     "gb/Crest_v1.0.F.zip",
-    "gb/Pokemon%20Crystal%20Clear%20v2.6.0.zip",
-    "gb/Radical%20Red%20",
+    "gb/Pokemon Crystal Clear v2.6.0.zip",
+    "gb/Radical Red ",
     "gb/pokeprism0.95.0254.7z",
-    "gen/Sonic%20Compilation%20~%20Sonic%20Classics%20",
+    "gen/Sonic Compilation ~ Sonic Classics ",
     "mame/savestates/Marvel",
     "mame/savestates/Street",
     "mame/savestates/UMK3.state",
@@ -101,31 +102,31 @@
     "mame/savestates/nbajamte.state",
     "mame/test/mvscu.zip",
     "mame/test/umk3.zip",
-    "n64/B3313%20Unabandoned%20A2.7z",
-    "n64/F-Zero%20X%20-%20Expansion%20Kit%20",
-    "n64/Smash%20Remix%202.0.1.iso",
-    "n64/savestates/F-Zero%20X%20-%20Expansion%20Kit%20",
+    "n64/B3313 Unabandoned A2.7z",
+    "n64/F-Zero X - Expansion Kit ",
+    "n64/Smash Remix 2.0.1.iso",
+    "n64/savestates/F-Zero X - Expansion Kit ",
     "nds/PokeHeartgold.iso",
     "nds/Pokeblack.7z",
     "nds/Pokeblack2.iso",
-    "nds/Pokemon%20-%20Platinum%20Version%20",
+    "nds/Pokemon - Platinum Version ",
     "nds/Pokewhite.iso",
     "nds/Pokewhite2.iso",
-    "nds/Scribblenauts%20Collection%20",
+    "nds/Scribblenauts Collection ",
     "nds/dawnofsorrow.7z",
     "nes/115-in-1",
-    "nes/64-in-1%20",
+    "nes/64-in-1 ",
     "nes/Famidash.B.Sides.v1.2.8.nes",
     "nes/Famidash.C.Sides.v1.2.8.nes",
     "nes/Famidash.D.Sides.v1.2.8.nes",
     "nes/Famidash.v1.2.8.nes",
-    "nes/Super%20Mario%20Bros%203Mix.7z",
+    "nes/Super Mario Bros 3Mix.7z",
     "psx/apeescape/Ape",
-    "psx/umj/Um%20Jammer%20Lammy%20",
-    "sfc/Patched_100%20Rooms%20of%20Enemies%20-%2010th%20Anniversary%20Edition.zip",
-    "sfc/savestates/smw%20",
+    "psx/umj/Um Jammer Lammy ",
+    "sfc/Patched_100 Rooms of Enemies - 10th Anniversary Edition.zip",
+    "sfc/savestates/smw ",
     "swf/10Bullets.swf",
-    "swf/Exit%20Path%20",
+    "swf/Exit Path ",
     "swf/sm63game.swf"
   ],
   "arkshocer/sm64": [
@@ -141,7 +142,7 @@
     "achievement-unlocked-2.swf"
   ],
   "aukak/gameports": [
-    "touhou%20mother"
+    "touhou mother"
   ],
   "aukak/hollow-knight@2fc2e7149f0d5b2609b135ab48f00fd973930635": [
     ""
@@ -165,11 +166,11 @@
     "weapon-upgrade-rush"
   ],
   "axolotsmall/emujs": [
-    "Phoenix%20Wright%20-%20Ace%20Attorney%20-%20Justice%20for%20All%20",
-    "Phoenix%20Wright%20-%20Ace%20Attorney%20-%20Trials%20and%20Tribulations%20",
-    "aceattorney/Phoenix%20Wright%20-%20Ace%20Attorney%20",
-    "apollojustice/Apollo%20Justice%20-%20Ace%20Attorney%20",
-    "milesedgeworth/Ace%20Attorney%20Investigations%20-%20Miles%20Edgeworth%20",
+    "Phoenix Wright - Ace Attorney - Justice for All ",
+    "Phoenix Wright - Ace Attorney - Trials and Tribulations ",
+    "aceattorney/Phoenix Wright - Ace Attorney ",
+    "apollojustice/Apollo Justice - Ace Attorney ",
+    "milesedgeworth/Ace Attorney Investigations - Miles Edgeworth ",
     "nfscabron/nfscarbon.zip",
     "nfsmostwanted.zip",
     "nfsnderground2.zip",
@@ -473,7 +474,7 @@
     ""
   ],
   "bubbls/escape-road@45b2d69c626dc365753f6922d2c48c4075683ef5": [
-    "drive.google.com/escape%20road"
+    "drive.google.com/escape road"
   ],
   "bubbls/fnf-mods": [
     "alternated",
@@ -482,7 +483,7 @@
     "fleetway",
     "hypno-v2",
     "imposter-bside",
-    "imposter-v4%20copy",
+    "imposter-v4 copy",
     "rev-mixed",
     "rewritev22",
     "shucks-v2",
@@ -492,6 +493,9 @@
     "tabi",
     "undertale",
     "wednesday-infedility"
+  ],
+  "bubbls/fnf-mods@5e7d07a86897704b437d208136f3f694c27ea074": [
+    "dave-and-bambi-v3"
   ],
   "bubbls/fnf-mods@6b6680f79ab8c4e8349a920c2a240c5e7ee689ea": [
     "bside",
@@ -510,8 +514,8 @@
     ""
   ],
   "bubbls/pokemonhacker@089de9f10d9c9f69d82ff286246138bd0015f31c": [
-    "Castlevania%20-%20Circle%20of%20the%20Moon%20",
-    "EarthBound%20"
+    "Castlevania - Circle of the Moon ",
+    "EarthBound "
   ],
   "bubbls/ports": [
     "UvuvwevwevweOnyetenvewveUgwemubwemOssas",
@@ -523,7 +527,7 @@
     "midnight-shift",
     "minesweeper-plus-2.1",
     "smb-remastered",
-    "smb-remastered/Super%20Mario%20Bros.%20"
+    "smb-remastered/Super Mario Bros. "
   ],
   "bubbls/ruffle@1520d90d7b2994737acd8f7a633d018f63c22ca7": [
     "",
@@ -605,17 +609,17 @@
     "drift-hunters",
     "escaperoad2city",
     "fear-assessment",
-    "final%20earth%202",
-    "flight%20sim",
+    "final earth 2",
+    "flight sim",
     "game-inside-game",
     "gardenless",
     "gdlite",
-    "get%20yoked",
-    "get%20yoked/StreamingAssets",
+    "get yoked",
+    "get yoked/StreamingAssets",
     "gladihoppper",
     "goblin-goop",
     "goblin-goop/StreamingAssets",
-    "hungry%20lamu",
+    "hungry lamu",
     "laingame",
     "last-breath-epstein",
     "merge.js",
@@ -628,7 +632,7 @@
     "rio-rex",
     "rogue-sergeant",
     "rolling-sky",
-    "roof%20snipe%202",
+    "roof snipe 2",
     "scrap-metal",
     "scratch-inc",
     "space-funeral",
@@ -643,35 +647,35 @@
     "worst-time-sim"
   ],
   "bubbls/ugs-assets@104c364f36401fd94165923f6b5a76c113e3540e": [
-    "baldi%20decomp"
+    "baldi decomp"
   ],
   "bubbls/ugs-assets@1523e1e73e0b1c006b7e17639135d68b79f6e4d8": [
-    "retro%20bowl/html5game/RetroBowl.js"
+    "retro bowl/html5game/RetroBowl.js"
   ],
   "bubbls/ugs-assets@354e3c6939a08e472482653567d566ba3a2aa527": [
-    "half%20life"
+    "half life"
   ],
   "bubbls/ugs-assets@359c6694a88f2c5eddbb9257f3e1d49c668ce749": [
-    "doodle%20jump"
+    "doodle jump"
   ],
   "bubbls/ugs-assets@5374d57e9cee53129e2a4b730a63b8a6322e81de": [
-    "iron%20snout"
+    "iron snout"
   ],
   "bubbls/ugs-assets@5765230aac4c0072a5b1021eab4a6a4b9df597f9": [
     "stone-grass-mowing-simulator"
   ],
   "bubbls/ugs-assets@5d03e63d760d24f4d1a0d3d7757cfae820b58814": [
-    "fruit%20ninja",
-    "fruit%20ninja/vendors.bundle.js"
+    "fruit ninja",
+    "fruit ninja/vendors.bundle.js"
   ],
   "bubbls/ugs-assets@60243fe19e191ac4fc09b71c48b965cf25f30f5c": [
-    "station%20141"
+    "station 141"
   ],
   "bubbls/ugs-assets@6abd0105b36398d6479b3c064d3520d52ff0c96e": [
     "celeste.js"
   ],
   "bubbls/ugs-assets@73c3ee879d029ed516e299c98849af5bc14871ff": [
-    "choppy%20orc"
+    "choppy orc"
   ],
   "bubbls/ugs-assets@9defddfd6a5653144cd8c423f6fb83d532dc9967": [
     "elasticman"
@@ -683,35 +687,35 @@
     "merge.js"
   ],
   "bubbls/ugs-assets@ae6706e5224c55594c491edfc7f5ad541e2ea02b": [
-    "baseball%20bros"
+    "baseball bros"
   ],
   "bubbls/ugs-assets@b8b1d16cab9dacd3362af133b63e9c782de5cd1d": [
-    "station%20saturn"
+    "station saturn"
   ],
   "bubbls/ugs-assets@c8207b769940d128480c318e32b5d366a665db5b": [
-    "highway%20racer%202/Build/game.data.unityweb",
-    "highway%20racer%202/Build/game.framework.js.unityweb",
-    "highway%20racer%202/Build/game.loader.js",
-    "highway%20racer%202/Build/game.wasm.unityweb"
+    "highway racer 2/Build/game.data.unityweb",
+    "highway racer 2/Build/game.framework.js.unityweb",
+    "highway racer 2/Build/game.loader.js",
+    "highway racer 2/Build/game.wasm.unityweb"
   ],
   "bubbls/ugs-assets@d7f8079f5d979182e04f05b1ade24f2a757253a3": [
-    "football%20bros"
+    "football bros"
   ],
   "bubbls/ugs-assets@df3f505bea1fcfbe3f7e0e64c384e9ec15b47ee1": [
-    "crazy%20cars"
+    "crazy cars"
   ],
   "bubbls/ugs-assets@e4eef50361d9e575bc7cd834e14388c6e675a67e": [
-    "steal%20brainrot"
+    "steal brainrot"
   ],
   "bubbls/ugs-assets@eb32298b67aacb3c73695ddfd68cb04803b3235e": [
-    "going%20balls"
+    "going balls"
   ],
   "bubbls/ugs-file-encryption": [
     "485863_tta3_secure.swf",
     "596354_roulette.swf",
     "Bloons_Tower_Defense_3.swf",
     "MaD2.swf",
-    "Pac-Man%20World%20",
+    "Pac-Man World ",
     "bloons-tower-defense-1.swf"
   ],
   "bubbls/ugs-file-encryption@03ae5a340e20d61038bf2b7bb749d8ae702183f1": [
@@ -721,10 +725,10 @@
     "secure_LearnToFlyIdle.swf"
   ],
   "bubbls/ugs-file-encryption@083a486880746c027bc1c62d685c7b3052a90bc5": [
-    "Red%20Ball%20-%20Definitive%20Edition.swf",
-    "Red%20Ball%202%20-%20Definitive%20Edition.swf",
-    "Red%20Ball%204%20Vol.2%20-%20Definitive%20Edition.swf",
-    "Red%20Ball%204%20Vol.3%20-%20Definitive%20Edition.swf"
+    "Red Ball - Definitive Edition.swf",
+    "Red Ball 2 - Definitive Edition.swf",
+    "Red Ball 4 Vol.2 - Definitive Edition.swf",
+    "Red Ball 4 Vol.3 - Definitive Edition.swf"
   ],
   "bubbls/ugs-file-encryption@0e0689468e03808c3125d32de2b00b5b1575f899": [
     "An_Ordinary_Sonic_ROM_Hack_Cinossu_SHC2013.bin"
@@ -733,13 +737,13 @@
     "Sonic_1_Megamix_v3.0.zip"
   ],
   "bubbls/ugs-file-encryption@13a9d8a407ade461b08ed56b0a683f22ae1aef96": [
-    "Pokemon%20-%20Crystal%20Version%20"
+    "Pokemon - Crystal Version "
   ],
   "bubbls/ugs-file-encryption@2ac4fd0d582862a91904e93acb916c53b8df1653": [
-    "Learn%20to%20Fly%202%20"
+    "Learn to Fly 2 "
   ],
   "bubbls/ugs-file-encryption@35728ab339fe19751152ee79e06fe3b419bd8b59": [
-    "Tetris%20"
+    "Tetris "
   ],
   "bubbls/ugs-file-encryption@39c1caeaa0bcd2073f95588c0566b818207ef9a9": [
     "pokemon_gaia_v3.2.gba.zip"
@@ -748,10 +752,10 @@
     "this-is-the-only-lev-5351.swf"
   ],
   "bubbls/ugs-file-encryption@4646aee334062e3f502dc8769ebd35f15cb451b3": [
-    "Kirby%20-%20Squeak%20Squad%20"
+    "Kirby - Squeak Squad "
   ],
   "bubbls/ugs-file-encryption@5b0d188b716d05bd4264c4096ad358d5add6388e": [
-    "abandoned%20"
+    "abandoned "
   ],
   "bubbls/ugs-file-encryption@5e878653172bfb698c2ec188fac2f3bb62809c03": [
     "Sonic3C_130810.zip"
@@ -761,54 +765,54 @@
     "599993_dingo.swf"
   ],
   "bubbls/ugs-file-encryption@89e5ea50f529bf45f2975a5a4c91aadcbe41daa2": [
-    "Castlevania%20-%20Aria%20of%20Sorrow%20"
+    "Castlevania - Aria of Sorrow "
   ],
   "bubbls/ugs-file-encryption@97cdd3f0a98a67d2dcff0f557ee9616f1c4c374a": [
-    "Phoenix%20Wright%20-%20Ace%20Attorney%20-%20Justice%20for%20All%20"
+    "Phoenix Wright - Ace Attorney - Justice for All "
   ],
   "bubbls/ugs-file-encryption@a3f1c2d9db55885e9c8279cf22cf6ceba4451152": [
     "alien-hominid.swf"
   ],
   "bubbls/ugs-file-encryption@c39521ba7e7523bc039606d7befe445d2929c916": [
-    "Tetris%20"
+    "Tetris "
   ],
   "bubbls/ugs-file-encryption@cf2db6e9366385521ac2ce4e87b8d364aac61a37": [
-    "Pokemon%20-%20Red%20Version%20"
+    "Pokemon - Red Version "
   ],
   "bubbls/ugs-file-encryption@d2b60944e20a5c48dec16d3944902433a54bf16e": [
     "310349_pico_2006.swf"
   ],
   "bubbls/ugs-file-encryption@ecba59cfe8a80084ba36c5baef464ecacff9daf2": [
-    "Super%20Mario%20Bros.%202.zip"
+    "Super Mario Bros. 2.zip"
   ],
   "bubbls/ugs-file-encryption@f1bb03077f21f17329d380dd6b5630509328c399": [
-    "Cooking%20Mama%20",
-    "Cooking%20Mama%202%20-%20Dinner%20with%20Friends%20"
+    "Cooking Mama ",
+    "Cooking Mama 2 - Dinner with Friends "
   ],
   "bubbls/ugs-file-encryption@f7ffaffeb92d3d9b8a6c7f4043d6aabf69760473": [
-    "Metroid%20"
+    "Metroid "
   ],
   "bubbls/ugs-file-encryption@fcdff83dbdf65ebbbeb3b7512e9b1cf46e55a47f": [
-    "Phoenix%20Wright%20-%20Ace%20Attorney%20-%20Trials%20and%20Tribulations%20"
+    "Phoenix Wright - Ace Attorney - Trials and Tribulations "
   ],
   "bubbls/ugss": [
-    "ctgp/CTGP%20Nitro.nds",
+    "ctgp/CTGP Nitro.nds",
     "idkgodzila",
-    "jammer/Um%20Jammer%20Lammy%20",
+    "jammer/Um Jammer Lammy ",
     "people-playground",
-    "re1/Resident%20Evil%202%20"
+    "re1/Resident Evil 2 "
   ],
   "bubbls/ugss@0173df20e16f381b39d3fc1a852b8b16bdf46a00": [
-    "Pokemon%20-%20HeartGold%20Version%20"
+    "Pokemon - HeartGold Version "
   ],
   "bubbls/ugss@0ee58e0c98781c822a21217f33b7f3f74c5ebe32": [
     "593275_FPAWorld3.swf"
   ],
   "bubbls/ugss@1406dbc5f74cfd6bac77c56cd83784a184b986a5": [
-    "majora/Legend%20of%20Zelda%2C%20The%20-%20Majora"
+    "majora/Legend of Zelda, The - Majora"
   ],
   "bubbls/ugss@1cae41a76b11b998223f997d7f0d98137f76cfa5": [
-    "Cooking%20Mama%203%20-%20Shop%20%26%20Chop%20"
+    "Cooking Mama 3 - Shop & Chop "
   ],
   "bubbls/ugss@3eb957d7d5b10de8e9cba751f6a792ca2c355322": [
     "tboiwotl-v1.666.swf"
@@ -818,22 +822,22 @@
     "firebase-app-compat.js"
   ],
   "bubbls/ugss@6941142865266e23714bc91b65f9d215de687067": [
-    "metal%20gear%20solid/Metal%20Gear%20Solid%20"
+    "metal gear solid/Metal Gear Solid "
   ],
   "bubbls/ugss@8349e3c96f716440db755c665675d84855c1e49d": [
-    "Kirby%20Super%20Star%20Ultra%20"
+    "Kirby Super Star Ultra "
   ],
   "bubbls/ugss@8be6bff43ec227a82b1f0231b044d378efc4fb7e": [
-    "FIFA%2010%20"
+    "FIFA 10 "
   ],
   "bubbls/ugss@acf87526e35a0c37ab4dd73c987b7a01713fa88b": [
-    "FIFA%20Soccer%2011%20"
+    "FIFA Soccer 11 "
   ],
   "bubbls/ugss@d47da970bd2d5b253ec05caeb9985423cc66e4cf": [
-    "VII/Final%20Fantasy%20VII%20"
+    "VII/Final Fantasy VII "
   ],
   "bubbls/ugss@ffa46738ce21236742f4a44db08d87160fed6c7d": [
-    "ocarinaoftime/Legend%20of%20Zelda%2C%20The%20-%20Ocarina%20of%20Time%20"
+    "ocarinaoftime/Legend of Zelda, The - Ocarina of Time "
   ],
   "bubbls/webmonkeyball": [
     ""
@@ -862,7 +866,7 @@
     "draw-the-line",
     "fashion-battle",
     "find-the-alien",
-    "flappy%20dunk",
+    "flappy dunk",
     "fork-n-sausage",
     "gamesnacks.js",
     "going-balls",
@@ -881,7 +885,7 @@
     "room-sort",
     "slice-it-all",
     "slime-io",
-    "state%20io",
+    "state io",
     "stick-war-legacy",
     "sushi-roll",
     "tall-io",
@@ -956,6 +960,10 @@
   "camzzz-vrgt/the-one-fish-web": [
     "game"
   ],
+  "carloswilkes/documentation": [
+    "",
+    "LeanPool"
+  ],
   "chuckmunch/papas-scooperia": [
     "papasscooperia_v102.swf"
   ],
@@ -994,12 +1002,18 @@
   "degloved-net/stardew-wasm": [
     ""
   ],
+  "dominictarr/config-chain": [
+    "LICENCE"
+  ],
   "edward358-ai/html5-games@3c35856e44aea5d93ebe781cb1af84570dd8512c": [
     "html5/fireboy-and-watergirl-3/play/bower_components/requirejs/require.js",
     "html5/fireboy-and-watergirl-3/play/version.js"
   ],
   "eggy-car/more-game": [
     "melon-playground.html"
+  ],
+  "emulatorjs/emulatorjs": [
+    "data/version.json"
   ],
   "endemansetnew/eaglercraft1.5.2": [
     ""
@@ -1334,6 +1348,10 @@
     "newgames/houseofhazards/UnityLoader.js",
     "newgames/houseofhazards/build.json"
   ],
+  "google/filament": [
+    "Filament.html",
+    "Filament.md.html"
+  ],
   "greengru2/code-editor": [
     ""
   ],
@@ -1418,6 +1436,10 @@
   ],
   "kripken/emscripten-site": [
     "docs/api_reference/preamble.js.html"
+  ],
+  "landgreen/n-gon": [
+    "",
+    "index.html"
   ],
   "landgreen/n-gon@020f734a760cee72f1f8c31d9df53b0ba4744a67": [
     ""
@@ -1505,6 +1527,9 @@
   "martinmmcyt/osu@65e500d1cb100306acbfeffb310c84294da933c4": [
     ""
   ],
+  "maxwellito/breaklock": [
+    ""
+  ],
   "meineas/peeppwa@15925083bbfa0297bdbd1aae2907caf13ec542e9": [
     "games/supermarioworld/smw.smc"
   ],
@@ -1529,7 +1554,7 @@
     "cyber"
   ],
   "mmkgz/flashgames@a776399cb34fbc23911dbd1edca8551de024d611": [
-    "red%20ball/red-ball-3.swf"
+    "red ball/red-ball-3.swf"
   ],
   "mogrt1/bchs@19fb149c32685a82aed1e66993bf55efc916d5b4": [
     "games/flash/swf/wheely-7.swf",
@@ -1595,10 +1620,87 @@
     "textLayout_2.0.0.232.swz"
   ],
   "nbjrkzddz/5yrgdegfwfew4@d3772e576f5a2ad716d32ace9c7e5b94f59ded9e": [
-    "bigfoot/g/gfiles/gfiles/html5/sans-fight/jquery-3.4.1.min.js"
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/battlefont.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/boneh.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/bonestabh.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/bonestabv.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/bonestabwarn.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/bonev.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/combatzone.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/combatzoneborder.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/combatzoneclipper.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/combatzoneunclipper.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/damagefont.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/defaultfont.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/gasterblaster-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/gasterblaster-sheet1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/gasterblasthit.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/heartshard-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/heartshard-sheet1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/heartshard-sheet2.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/hp-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/hpbackground.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/hpbar.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/kr-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/krbar.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/menubonebottom-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/menuitem-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/platform1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/platform2.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/playerheart-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/playerheart-sheet1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/playerhitbox-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sansbody-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sansbody-sheet1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sansfont.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sanshead-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sanslegs-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sanssweat-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/sanstorso-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/speechbubble-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/strike-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/target-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/targetchoice-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/toucha-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/toucha-sheet1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/touchb-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/touchb-sheet1.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/touchdpad-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/uiact-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/uifight-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/uiitem-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/uimercy-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/images/vpad-sheet0.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/jquery-3.4.1.min.js",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/loading-logo.png",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/media",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bluebone",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bonegap1",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bonegap1fast",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bonegap2",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_boneslideh",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_boneslidev",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bonestab1",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bonestab2",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_bonestab3",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_final",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_intro",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_multi1",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_multi2",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_multi3",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platformblaster",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platformblasterfast",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platforms1",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platforms2",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platforms3",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platforms4",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_platforms4hard",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_randomblaster1",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_randomblaster2",
+    "bigfoot/g/gfiles/gfiles/html5/sans-fight/sans_spare"
   ],
   "new25said/new25said.github.io@0d8f7bc91a54202f225dc78152649433108637ef": [
-    "games/cave%20story"
+    "games/cave story"
   ],
   "notrexed/unblocked-games": [
     "diceamillion"
@@ -1629,6 +1731,9 @@
   "ovolve/2048-ai": [
     ""
   ],
+  "padenot/web-audio-perf": [
+    ""
+  ],
   "paigerodeghero/academicwebsite@897c910c65e6c68b04c44a6b6eba0b99d0f2f2cf": [
     "TemplateData/UnityProgress.js",
     "TemplateData/style.css"
@@ -1657,6 +1762,9 @@
   ],
   "qiproject/flash-games@8a30ea684498b868a7b1cd188bd860ba2042eb56": [
     "Bloons-Tower-Defense-4.swf"
+  ],
+  "r3tq6l1/gmsdk": [
+    "sdk.js"
   ],
   "rabbibo/moto@35b09901c725d990145f7b305cbcb42ddcee4782": [
     "assets/css/app.css"
@@ -1701,7 +1809,7 @@
     "papastacomia.swf"
   ],
   "samtheskeleton/fnf-mods-v2": [
-    "Vs.%20Seek"
+    "Vs. Seek"
   ],
   "sasa24s/sphere-compile@8d767525fe856bc189118f6463f4b2d024de64fd": [
     "network/StreamingAssets",
@@ -1775,7 +1883,7 @@
     ""
   ],
   "shayderrr/portsv4@5a492db2b4d7a2b409989961977f882530416920": [
-    "fused240/Fused%20240.js"
+    "fused240/Fused 240.js"
   ],
   "shayderrr/portsv4@6542ad4a02294cc773642ca7f7a8f75683c45fe7": [
     "stick/Build"
@@ -1860,8 +1968,8 @@
     ""
   ],
   "taskmaster773/google-class": [
-    "Pac-Man%20World%20",
-    "Pac-Man%20World%202%20",
+    "Pac-Man World ",
+    "Pac-Man World 2 ",
     "a-game-black-hole",
     "bart-blast",
     "brawl-3d",
@@ -1896,8 +2004,8 @@
     "stickman-hook"
   ],
   "teamnitrous/projectplatinum@bbdbab4e5ecae1bd832ce9cba0b23205a3ba5c8c": [
-    "storage/swf/Papas%20Pancakeria.swf",
-    "storage/swf/Papas%20Pasteria.swf"
+    "storage/swf/Papas Pancakeria.swf",
+    "storage/swf/Papas Pasteria.swf"
   ],
   "thirstygithub/castlecrashers@ea13505deba6eee1af52532ca4945ab15bf9d00c": [
     ""
@@ -1967,7 +2075,7 @@
   ],
   "vjspranav/flashgames@c4afbfe9dd12f23ef93e19d7f3d298105448f349": [
     "games/Bloons_Tower_Defense_2.swf",
-    "games/The%20World"
+    "games/The World"
   ],
   "vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9": [
     "Build/SnowRider3D-gd-1.json",
@@ -2260,6 +2368,12 @@
   "web-ports/yomi-hustle": [
     ""
   ],
+  "whyisthisnotavalable/image-yy": [
+    "Hotpot-removed.png",
+    "Hotpot6.png",
+    "MOSHED-2023-4-20-12-55-58-removebg-preview.png",
+    "omegafr.png"
+  ],
   "wnasmile/lamar": [
     "adventure-drivers",
     "bacon-may-die",
@@ -2330,6 +2444,7 @@
     "resource/default.res.json"
   ],
   "yrgen73/draw-cl@aa45fa12c448ea20edbd47cc3672cca209a8976d": [
+    "",
     "resource/assets/image/gameall.json",
     "resource/assets/image/gameall.png",
     "resource/assets/image/numimage.fnt",
@@ -2386,6 +2501,21 @@
     "resource/assets/particle/texiaorun.json",
     "resource/assets/particle/texiaowater.json",
     "resource/assets/particle/texiaoxue.json",
+    "resource/assets/sound/soundbg.mp3",
+    "resource/assets/sound/soundcall.mp3",
+    "resource/assets/sound/sounddie.mp3",
+    "resource/assets/sound/soundenemyshot.mp3",
+    "resource/assets/sound/soundfail.mp3",
+    "resource/assets/sound/soundhead.mp3",
+    "resource/assets/sound/soundjump.mp3",
+    "resource/assets/sound/soundover.mp3",
+    "resource/assets/sound/soundpress.mp3",
+    "resource/assets/sound/soundrandom.mp3",
+    "resource/assets/sound/soundrun.mp3",
+    "resource/assets/sound/soundshot.mp3",
+    "resource/assets/sound/soundunlock.mp3",
+    "resource/assets/sound/soundwarn.mp3",
+    "resource/assets/sound/soundwin.mp3",
     "resource/assets/system/loading1.png",
     "resource/assets/system/loading2.png",
     "resource/assets/system/share1.jpg",
