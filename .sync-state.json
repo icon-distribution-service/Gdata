@@ -984,5 +984,17 @@
       "moto3.js",
       "napem.js"
     ]
+  ],
+  "mll-enh/die@fe0e5b08118dacdefc79f2b1427b283be80a9447": [
+    "fe0e5b08118dacdefc79f2b1427b283be80a9447",
+    [
+      "kapi",
+      "lullaby",
+      "miku",
+      "nonsence",
+      "shaggy",
+      "soft",
+      "tricky"
+    ]
   ]
 }
