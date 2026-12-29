@@ -228,5 +228,11 @@
       "games/html5/fireboy-and-watergirl-2/play/assets/styles/main.css",
       "games/html5/fireboy-and-watergirl-2/play/bower_components/requirejs/require.js"
     ]
+  ],
+  "angrybirds-s4uk/angrybirdschrome-source-html5": [
+    "e2ce95b41d3917560a2501f1478d6749e1b92b65",
+    [
+      ""
+    ]
   ]
 }
