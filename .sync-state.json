@@ -1355,5 +1355,13 @@
       "ducklife3game.swf",
       "ducklife4.swf"
     ]
+  ],
+  "nashlegend/plants.vs.zombies": [
+    "76d49b8af2fb4ca870669b9e05995eace49c924c",
+    [
+      "",
+      "pvz.swf",
+      "textLayout_2.0.0.232.swz"
+    ]
   ]
 }
