@@ -948,5 +948,17 @@
       "style.css",
       "suppoortcheck.js"
     ]
+  ],
+  "bodrumkat/hardes1": [
+    "cb665a96ea6f58ab2ed0305af074750a245cbab6",
+    [
+      "assets/box2dweb/bluebird.min.js",
+      "assets/box2dweb/easeljs-0.8.2.combined.js",
+      "assets/box2dweb/jquery-3.1.1.min.js",
+      "assets/box2dweb/nape-debug-draw.min.js",
+      "assets/box2dweb/nape.min.js",
+      "assets/css/app.css",
+      "motox3m4.min.js"
+    ]
   ]
 }
