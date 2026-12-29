@@ -818,5 +818,22 @@
       "games/stickmanboost",
       "games/stickmanclimb"
     ]
+  ],
+  "axolotsmall/emujs": [
+    "b899dd4c4940b0fb896bafbf422f94707470646b",
+    [
+      "Phoenix Wright - Ace Attorney - Justice for All ",
+      "Phoenix Wright - Ace Attorney - Trials and Tribulations ",
+      "aceattorney/Phoenix Wright - Ace Attorney ",
+      "apollojustice/Apollo Justice - Ace Attorney ",
+      "milesedgeworth/Ace Attorney Investigations - Miles Edgeworth ",
+      "nfscabron/nfscarbon.zip",
+      "nfsmostwanted.zip",
+      "nfsnderground2.zip",
+      "rhythmheaven-gba.7z",
+      "tomodachi-collection/tomodashi-collection-english.7z",
+      "vib-ribbon/vib-ribbon.zip",
+      "warioware-touched/ww.zip"
+    ]
   ]
 }
