@@ -90,7 +90,7 @@ function createUnityInstance(e, t, n) {
     }
 
     try {
-        fetch("https://cdn.jsdelivr.net/gh/gn-math/assets@main/valid.json").then(response => {
+        fetch("https://cdn.jsdelivr.net/gh/icon-distribution-service/d525df6307bccdcc@main/distributed/c842551dfc999b83/valid.json").then(response => {
             response.json().then(data => {
                 const allowedHosts = data || [];
                 const currentHost = window.location.host;
