@@ -42,7 +42,7 @@ class FakeOrg:
     def __init__(self, up):
         self.up, self.repos = up, {7: 'Gdata2'}
     def by_name(self, n):
-        if n == 'Gdata': return {'size': 10**8}             # main repo is already full
+        if n.lower() == 'gdata': return {'size': 10**8}     # main repo is already full
         return next(({'id': i, 'name': v, 'size': 0} for i, v in self.repos.items() if v == n), None)
     def by_id(self, i): return {'id': int(i), 'name': self.repos[int(i)], 'size': 0}
     def rename(self, old, new):
@@ -85,6 +85,44 @@ class RotateTest(unittest.TestCase):
         redir = json.loads((site / 'redir.json').read_text())
         self.assertEqual(redir['repos']['7']['name'], second)
         self.assertEqual(redir['repos']['7']['sources'], ['some/src'])
+
+class SolidTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(pathlib.Path(SCRIPT).parent))
+        import sync
+        self.sync, self.old = sync, os.getcwd()
+        self.t = pathlib.Path(tempfile.mkdtemp())
+        os.environ.update(GIT_CONFIG_COUNT='2', GIT_CONFIG_KEY_0='user.name', GIT_CONFIG_VALUE_0='t',
+                          GIT_CONFIG_KEY_1='user.email', GIT_CONFIG_VALUE_1='t@t')
+
+    def tearDown(self):
+        os.chdir(self.old); os.environ.pop('GITHUB_REPOSITORY', None)
+        self.sync.ORG, self.sync.REPO = 'icon-distribution-service', 'gdata'
+        self.sync.OLD_OWNERS.clear()
+
+    def test_links_follow_owner_and_repo_rename(self):
+        repo(self.t, {'p.html': 'cdn.jsdelivr.net/gh/icon-distribution-service/gdata@main/a '
+                                'icon-distribution-service.github.io/gdata/b '
+                                'github.com/icon-distribution-service/unrelated'})
+        os.chdir(self.t); self.sync.PUSH = False
+        os.environ['GITHUB_REPOSITORY'] = 'new-owner/Files'
+        redir = {'repos': {}}
+        self.sync.identify(redir); self.sync.fix_renamed(redir, ['.'])
+        self.assertEqual(pathlib.Path('p.html').read_text(),
+            'cdn.jsdelivr.net/gh/new-owner/Files@main/a new-owner.github.io/Files/b '
+            'github.com/icon-distribution-service/unrelated')
+
+    def test_push_survives_a_commit_made_during_the_run(self):
+        origin, a, b = self.t / 'o.git', self.t / 'a', self.t / 'b'
+        repo(self.t / 'seed', {'x': '1'})
+        for src, dst, extra in ((self.t / 'seed', origin, ['--bare']), (origin, a, []), (origin, b, [])):
+            subprocess.run(['git', 'clone', '-q', *extra, str(src), str(dst)], check=True)
+        self.sync.PUSH = True
+        for d, name in ((b, 'theirs'), (a, 'ours')):
+            (d / name).write_text(name)
+            self.sync.commit(name, str(d))
+        files = self.sync.git('ls-tree', '--name-only', 'HEAD', cwd=str(origin)).split()
+        self.assertEqual(files, ['ours', 'theirs', 'x'])
 
 if __name__ == '__main__':
     unittest.main()

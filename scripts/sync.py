@@ -18,7 +18,8 @@ pending = 0
 PUSH = os.environ.get('NO_PUSH') != '1'
 SOFT = int(os.environ.get('SOFT_BYTES', 5 * 1024**3))   # no new sources past this
 HARD = int(os.environ.get('HARD_BYTES', 9 * 1024**3))   # nothing at all past this
-ORG = 'icon-distribution-service'
+ORG = 'icon-distribution-service'                # replaced at run time, see identify()
+OLD_OWNERS = set()
 SPARSE = ['*' + e for e in ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.xml', '.svg',
                             '.txt', '.framework', '.asset', '.html-a')]
 TEXT = ('.html', '.htm', '.js', '.mjs', '.css', '.json', '.xml', '.svg', '.txt',
@@ -48,7 +49,7 @@ def save(p, obj):
 def parse(m):
     owner = (m['o1'] or m['o2'] or m['o3']).lower()
     repo = (m['r1'] or m['r2'] or m['r3']).lower()
-    if owner == OWNER: return None
+    if owner == OWNER or owner == ORG.lower() or owner in OLD_OWNERS: return None
     ref = m['ref1'] or m['ref2']
     key = f'{owner}/{repo}'
     if ref and ref.lower() not in ('main', 'master', 'head', 'latest') and owner != 'freebuisness':
@@ -61,21 +62,41 @@ class Org:
         req = urllib.request.Request('https://api.github.com' + path, method=method,
             data=json.dumps(body).encode() if body else None,
             headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'User-Agent': 'gdata-sync'})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code == 404: return None
-            raise
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
+            except urllib.error.HTTPError as e:
+                if e.code == 404: return None
+                if e.code < 500 or attempt == 4: raise
+            except urllib.error.URLError:
+                if attempt == 4: raise
+            time.sleep(2 ** attempt)
     def by_name(self, name): return self.call('GET', f'/repos/{ORG}/{name}')
     def by_id(self, rid): return self.call('GET', f'/repositories/{rid}')
     def rename(self, old, new): return self.call('PATCH', f'/repos/{ORG}/{old}', {'name': new})
-    def create(self, name): return self.call('POST', f'/orgs/{ORG}/repos', {'name': name, 'private': False})
+    def create(self, name):
+        body = {'name': name, 'private': False}
+        return self.call('POST', f'/orgs/{ORG}/repos', body) or self.call('POST', '/user/repos', body)
+
+def identify(redir):
+    """Actions reports the current owner/name; remember earlier ones so links can follow."""
+    global ORG, REPO
+    me = redir.setdefault('identity', {'owner': 'icon-distribution-service', 'repo': 'gdata',
+                                       'previous_owners': [], 'previous_repos': []})
+    now = os.environ.get('GITHUB_REPOSITORY') or f"{me['owner']}/{me['repo']}"
+    for field, value, old in zip(('owner', 'repo'), now.split('/', 1), ('previous_owners', 'previous_repos')):
+        if me[field].lower() != value.lower():
+            if me[field] not in me[old]: me[old].append(me[field])
+            me[old] = [x for x in me[old] if x.lower() != value.lower()]   # renamed back
+            me[field] = value
+    ORG, REPO = me['owner'], me['repo']
+    OLD_OWNERS.clear(); OLD_OWNERS.update(x.lower() for x in me['previous_owners'])
 
 def discover(org, redir):
     """Register Gdata2, Gdata3, ... by numeric id, which survives renames."""
     repos = redir.setdefault('repos', {})
     for n in range(2, 51):
-        info = org.by_name(f'Gdata{n}')
+        info = org.by_name(f'Gdata{n}') or (REPO.lower() != 'gdata' and org.by_name(f'{REPO}{n}'))
         if info and str(info['id']) not in repos:
             repos[str(info['id'])] = {'name': info['name'], 'previous': [], 'bytes': 0, 'sources': []}
 
@@ -92,7 +113,9 @@ def rotate(org, redir):
     save('redir.json', redir); commit('Record storage repo names before renaming')
     for r, current in plan:
         new = secrets.token_hex(8)
-        org.rename(current, new); r['name'] = new
+        try: org.rename(current, new)
+        except urllib.error.URLError as e: print(f'could not rename {current}: {e}'); new = current
+        r['name'] = new
     save('redir.json', redir); commit('Rename storage repos')
 
 def clone(name):
@@ -106,19 +129,26 @@ def clone(name):
     return d
 
 def fix_renamed(redir, dirs):
-    """Point every link that uses an earlier repo name at the current one."""
-    live = {r['name'].lower() for r in redir['repos'].values()}
-    new = {old.lower(): r['name'] for r in redir['repos'].values() for old in r['previous']
-           if old.lower() not in live}
-    if not new: return
-    rx = re.compile(r'(icon-distribution-service(?:\.github\.io)?/)(' +
-                    '|'.join(map(re.escape, new)) + r')(?![\w-])', re.I)
+    """Point every link using an earlier owner or repo name at the current one."""
+    me, stores = redir['identity'], redir['repos'].values()
+    live = {r['name'].lower() for r in stores} | {REPO.lower()}
+    names = {n: n for n in live}
+    names.update({o.lower(): r['name'] for r in stores for o in r['previous'] if o.lower() not in live})
+    names.update({o.lower(): REPO for o in me['previous_repos'] if o.lower() not in live})
+    owners = [ORG, *me['previous_owners']]
+    if not me['previous_owners'] and all(k == v.lower() for k, v in names.items()): return
+    alt = lambda xs: '|'.join(map(re.escape, sorted(xs, key=len, reverse=True)))
+    rx = re.compile(rf'(?<![\w-])({alt(owners)})(\.github\.io/|/)({alt(names)})(?![\w-])', re.I)
+    def sub(m):
+        new = names[m[3].lower()]
+        if m[1].lower() == ORG.lower() and m[3].lower() == new.lower(): return m[0]
+        return ORG + m[2] + new
     for d in dirs:
         for p in text_files(d):
             old = read(p)
-            if old and ORG in old.lower():
-                out = rx.sub(lambda m: m[1] + new[m[2].lower()], old)
-                if out != old: write(p, out)
+            if not old: continue
+            out = rx.sub(sub, old)
+            if out != old: write(p, out)
         commit('Update renamed repo links', d)
 
 def write(p, text):
@@ -163,6 +193,17 @@ def select(tree, paths):
 def out_of_room():
     return time.time() > DEADLINE or shutil.disk_usage('.').free < MIN_FREE
 
+def push(cwd):
+    for attempt in range(5):
+        try: return git('push', '-q', 'origin', 'HEAD', cwd=cwd)
+        except subprocess.CalledProcessError:
+            if attempt == 4: raise
+            time.sleep(2 ** attempt)
+            branch = git('symbolic-ref', '--short', 'HEAD', cwd=cwd).strip()
+            try: git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', branch, cwd=cwd)
+            except subprocess.CalledProcessError:
+                subprocess.run(['git', 'rebase', '--abort'], cwd=cwd, capture_output=True)
+
 def commit(msg, cwd='.'):
     global pending
     pending = 0
@@ -170,7 +211,7 @@ def commit(msg, cwd='.'):
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=cwd).returncode == 0: return
     git('commit', '-qm', msg, cwd=cwd)
     if PUSH:
-        git('push', '-q', 'origin', 'HEAD', cwd=cwd)
+        push(cwd)
         if os.path.exists(os.path.join(cwd, '.git/info/sparse-checkout')):
             git('sparse-checkout', 'reapply', cwd=cwd)  # drop pushed binaries from disk
 
@@ -282,10 +323,11 @@ def main(org=None, opener=clone):
     ids = redir.setdefault('sources', {})
     repos = redir.setdefault('repos', {})
     size = {'.': 0}
+    identify(redir)
     if org:
         discover(org, redir)
         rotate(org, redir)
-        size['.'] = (org.by_name('Gdata') or {}).get('size', 0) * 1024
+        size['.'] = (org.by_name(REPO) or {}).get('size', 0) * 1024
     live = {rid: r for rid, r in repos.items() if not org or org.by_id(rid)}
     where = {rid: opener(r['name']) for rid, r in live.items()}
     for rid, d in where.items(): size[d] = live[rid]['bytes']

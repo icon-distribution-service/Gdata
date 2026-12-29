@@ -45,7 +45,7 @@ jobs:
           test -n "$GH_TOKEN" || { echo "Add the GDATA_TOKEN secret first"; exit 1; }
           AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           echo "::add-mask::$AUTH"
-          git config --global http.https://github.com/icon-distribution-service/.extraheader "Authorization: Basic $AUTH"
+          git config --global http.https://github.com/${{ github.repository_owner }}/.extraheader "Authorization: Basic $AUTH"
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 scripts/sync.py
