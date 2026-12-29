@@ -92,20 +92,14 @@ def identify(redir):
     ORG, REPO = me['owner'], me['repo']
     OLD_OWNERS.clear(); OLD_OWNERS.update(x.lower() for x in me['previous_owners'])
 
-def discover(org, redir):
-    """Register Gdata2, Gdata3, ... by numeric id, which survives renames."""
-    repos = redir.setdefault('repos', {})
-    for n in range(2, 51):
-        info = org.by_name(f'Gdata{n}') or (REPO.lower() != 'gdata' and org.by_name(f'{REPO}{n}'))
-        if info and str(info['id']) not in repos:
-            repos[str(info['id'])] = {'name': info['name'], 'previous': [], 'bytes': 0, 'sources': []}
-
 def rotate(org, redir):
     """Give every storage repo a new random name. The old one is saved before renaming."""
-    plan = []
+    plan, gone = [], []
     for rid, r in list(redir['repos'].items()):
         info = org.by_id(rid)
-        if not info: print(f'repo {rid} ({r["name"]}) is gone; its sources will be re-synced'); continue
+        if not info:
+            print(f'repo {rid} ({r["name"]}) is gone; its sources will be re-synced')
+            gone.append(redir['repos'].pop(rid)); continue
         for old in (r['name'], info['name']):
             if old not in r['previous']: r['previous'].append(old)
         r['bytes'] = max(r['bytes'], info.get('size', 0) * 1024)
@@ -117,6 +111,33 @@ def rotate(org, redir):
         except urllib.error.URLError as e: print(f'could not rename {current}: {e}'); new = current
         r['name'] = new
     save('redir.json', redir); commit('Rename storage repos')
+    return gone
+
+def restore(gone, redir, state, dirs):
+    """A storage repo was deleted: send its links back upstream so they get mirrored again."""
+    swaps = []
+    for r in gone:
+        for key in r['sources']:
+            folder = redir['sources'].pop(key, '').strip('/'); state.pop(key, None)
+            man = f'.sync/{re.sub(r"[^a-z0-9.-]+", "_", key.lower())}.json'
+            if os.path.exists(man): os.remove(man)
+            if not folder: continue
+            src, _, ref = key.partition('@')
+            for name in {r['name'], *r['previous']}:
+                swaps.append((f'cdn.jsdelivr.net/gh/{ORG}/{name}@main/{folder}/',
+                              f'cdn.jsdelivr.net/gh/{src}@{ref or "main"}/'))
+                swaps.append((f'raw.githubusercontent.com/{ORG}/{name}/main/{folder}/',
+                              f'raw.githubusercontent.com/{src}/{ref or "HEAD"}/'))
+    if not swaps: return
+    for d in dirs:
+        for p in text_files(d):
+            old = read(p)
+            if not old: continue
+            new = old
+            for a, b in swaps: new = new.replace(a, b)
+            if new != old: write(p, new)
+        commit('Send links from deleted storage repos back upstream', d)
+    save('redir.json', redir); save('.sync-state.json', state); commit('Forget deleted storage repos')
 
 def clone(name):
     d = tempfile.mkdtemp(prefix='store-')
@@ -324,15 +345,15 @@ def main(org=None, opener=clone):
     repos = redir.setdefault('repos', {})
     size = {'.': 0}
     identify(redir)
+    gone = []
     if org:
-        discover(org, redir)
-        rotate(org, redir)
+        gone = rotate(org, redir)
         size['.'] = (org.by_name(REPO) or {}).get('size', 0) * 1024
-    live = {rid: r for rid, r in repos.items() if not org or org.by_id(rid)}
-    where = {rid: opener(r['name']) for rid, r in live.items()}
-    for rid, d in where.items(): size[d] = live[rid]['bytes']
+    where = {rid: opener(r['name']) for rid, r in repos.items()}
+    for rid, d in where.items(): size[d] = repos[rid]['bytes']
     dirs = ['.', *where.values()]
     fix_renamed(redir, dirs)
+    restore(gone, redir, state, dirs)
 
     want, ok = wanted_paths(dirs), {}
     # Keep syncing sources whose URLs were already rewritten on an earlier run.
@@ -342,7 +363,7 @@ def main(org=None, opener=clone):
 
     def place(key):
         """(repo id or None for Gdata, directory), creating a repo when all are full."""
-        if key in home: return (home[key], where[home[key]]) if home[key] in where else None
+        if key in home: return home[key], where[home[key]]
         if key in ids or key in FIXED or size['.'] < SOFT: return None, '.'
         for rid, d in where.items():
             if size[d] < SOFT: return rid, d
@@ -356,9 +377,6 @@ def main(org=None, opener=clone):
     # Never-synced first, most-referenced first, so reruns go straight to what is missing.
     for key in sorted(want, key=lambda k: (k in state, k not in FIXED, -len(want[k]), k)):
         fixed, legacy = FIXED.get(key, (None, None))
-        if key in home and home[key] not in where:     # its repo was deleted: place it again
-            repos[home[key]]['sources'].remove(key); del home[key]; state.pop(key, None)
-            if os.path.exists(m := f'.sync/{re.sub(r"[^a-z0-9.-]+", "_", key.lower())}.json'): os.remove(m)
         if fixed is not None: dest = fixed
         else:
             route = (redir.get(legacy) if legacy else ids.get(key)) or f'/distributed/{secrets.token_hex(8)}/'

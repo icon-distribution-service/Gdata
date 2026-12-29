@@ -40,11 +40,17 @@ class SyncTest(unittest.TestCase):
 
 class FakeOrg:
     def __init__(self, up):
-        self.up, self.repos = up, {7: 'Gdata2'}
+        self.up, self.repos, self.next = up, {}, 7
     def by_name(self, n):
         if n.lower() == 'gdata': return {'size': 10**8}     # main repo is already full
         return next(({'id': i, 'name': v, 'size': 0} for i, v in self.repos.items() if v == n), None)
-    def by_id(self, i): return {'id': int(i), 'name': self.repos[int(i)], 'size': 0}
+    def by_id(self, i):
+        return {'id': int(i), 'name': self.repos[int(i)], 'size': 0} if int(i) in self.repos else None
+    def create(self, name):
+        subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', str(self.up / f'{name}.git')], check=True)
+        i, self.next = self.next, self.next + 1
+        self.repos[i] = name
+        return {'id': i}
     def rename(self, old, new):
         i = next(i for i, v in self.repos.items() if v == old)
         self.repos[i] = new
@@ -55,13 +61,7 @@ class RotateTest(unittest.TestCase):
         t = pathlib.Path(tempfile.mkdtemp())
         up, site = t / 'up', t / 'site'
         repo(up / 'some/src.git', {'a.js': 'a'})
-        repo(up / 'icon-distribution-service/Gdata2.git', {'keep.txt': 'k'})
-        store = up / 'icon-distribution-service/Gdata2.git'
-        subprocess.run(['git', '-C', str(store), 'branch', '-M', 'main'], check=True)
-        store.rename(t / 'seed')                                # pushes need a bare repo
-        subprocess.run(['git', 'clone', '-q', '--bare', str(t / 'seed'), str(store)], check=True)
-        for k in ('uploadpack.allowFilter',):
-            subprocess.run(['git', '-C', str(store), 'config', k, 'true'], check=True)
+        (up / 'icon-distribution-service').mkdir(parents=True)
         repo(site, {'p.html': '<script src="https://cdn.jsdelivr.net/gh/some/src@main/a.js"></script>'})
         origin = t / 'origin.git'
         subprocess.run(['git', 'clone', '-q', '--bare', str(site), str(origin)], check=True)
@@ -78,13 +78,18 @@ class RotateTest(unittest.TestCase):
             sync.main(org); first = org.repos[7]
             self.assertIn(f'/{first}@main/distributed/', (site / 'p.html').read_text())
             sync.main(org); second = org.repos[7]
+            renamed = (site / 'p.html').read_text()
+            del org.repos[7]                                    # repo deleted by hand
+            sync.main(org); third = org.repos[8]
+            self.assertIn(f'/{third}@main/distributed/', (site / 'p.html').read_text())
+            self.assertNotIn(second, (site / 'p.html').read_text())
         finally: os.chdir(old)
         self.assertNotEqual(first, second)
         self.assertEqual(len(second), 16)
-        self.assertIn(f'/{second}@main/distributed/', (site / 'p.html').read_text())
+        self.assertIn(f'/{second}@main/distributed/', renamed)
         redir = json.loads((site / 'redir.json').read_text())
-        self.assertEqual(redir['repos']['7']['name'], second)
-        self.assertEqual(redir['repos']['7']['sources'], ['some/src'])
+        self.assertEqual(list(redir['repos']), ['8'])
+        self.assertEqual(redir['repos']['8']['sources'], ['some/src'])
 
 class SolidTest(unittest.TestCase):
     def setUp(self):
