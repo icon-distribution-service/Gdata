@@ -8433,8 +8433,8 @@
   {
     "id": 915,
     "name": "Famidash D-Sides",
-    "cover": "{COVER_URL}/915.png",
-    "url": "{HTML_URL}/911.html",
+    "cover": "{COVER_URL}/911.png",
+    "url": "{HTML_URL}/915.html",
     "author": "TFDSoft",
     "authorLink": "https://github.com/tfdsoft/famidash",
     "special": [
@@ -8479,14 +8479,14 @@
   },
   {
     "id": 919,
-    "name": "Pokemon Emerald Crest",
-    "cover": "{COVER_URL}/919.png",
+    "name": "Mario Kart 64",
+    "cover": "{COVER_URL}/919a.png",
     "url": "{HTML_URL}/919.html",
     "author": "Aaghat",
-    "authorLink": "https://romhackstudios.github.io/",
+    "authorLink": "https://www.nintendolife.com/games/n64/mario_kart_64",
     "special": [
       "emulator",
-      "gba"
+      "n64"
     ]
   },
   {
@@ -8571,6 +8571,103 @@
     "special": [
       "emulator",
       "snes"
+    ]
+  },
+  {
+    "id": 927,
+    "name": "New Super Mario Bros",
+    "cover": "{COVER_URL}/927.png",
+    "url": "{HTML_URL}/927.html",
+    "author": "Nintendo",
+    "authorLink": "https://www.nintendo.com/en-gb/Games/Nintendo-DS/New-Super-Mario-Bros-271969.html",
+    "special": [
+      "emulator",
+      "nds"
+    ]
+  },
+  {
+    "id": 928,
+    "name": "Pokémon ROWE",
+    "cover": "{COVER_URL}/928.png",
+    "url": "{HTML_URL}/928.html",
+    "author": "Rioluwott",
+    "authorLink": "https://www.hackdex.app/hack/pokemon-rowe",
+    "special": [
+      "emulator",
+      "gba"
+    ]
+  },
+  {
+    "id": 929,
+    "name": "Pokémon Too Many Types",
+    "cover": "{COVER_URL}/929.png",
+    "url": "{HTML_URL}/929.html",
+    "author": "Too Many Productions",
+    "authorLink": "https://www.pokeharbor.com/2023/09/pokemon-too-many-types/",
+    "special": [
+      "emulator",
+      "gba"
+    ]
+  },
+  {
+    "id": 930,
+    "name": "Pokémon Too Many Types 2",
+    "cover": "{COVER_URL}/930.png",
+    "url": "{HTML_URL}/930.html",
+    "author": "Too Many Productions",
+    "authorLink": "https://www.pokeharbor.com/2025/12/pokemon-too-many-types-2/",
+    "special": [
+      "emulator",
+      "gba"
+    ]
+  },
+  {
+    "id": 931,
+    "name": "Super Mario Mon",
+    "cover": "{COVER_URL}/931.png",
+    "url": "{HTML_URL}/931.html",
+    "author": "Too Many Productions",
+    "authorLink": "https://www.pokecommunity.com/threads/super-mariomon-anniversary-update.535764/",
+    "special": [
+      "emulator",
+      "gba"
+    ]
+  },
+  {
+    "id": 932,
+    "name": "Pokemon Generation 3 Evolved",
+    "cover": "{COVER_URL}/932.png",
+    "url": "{HTML_URL}/932.html",
+    "author": "specimendelta",
+    "authorLink": "https://www.hackdex.app/hack/generation-3-evolved",
+    "special": [
+      "emulator",
+      "gba"
+    ]
+  },
+  {
+    "id": 933,
+    "name": "Need for Speed 2",
+    "cover": "{COVER_URL}/933.png",
+    "url": "{HTML_URL}/933.html",
+    "author": "EA",
+    "authorLink": "https://en.wikipedia.org/wiki/Need_for_Speed_II",
+    "special": [
+      "emulator",
+      "ps1"
+    ]
+  },
+  {
+    "id": 934,
+    "name": "Mario vs Luigi Online",
+    "cover": "{COVER_URL}/934.png",
+    "url": "{HTML_URL}/934.html",
+    "author": "ipodtouch0218",
+    "authorLink": "https://ipodtouch0218.itch.io/nsmb-mariovsluigi",
+    "special": [
+      "online",
+      "nds",
+      "multiplayer"
     ]
   }
 ]
