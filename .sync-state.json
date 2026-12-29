@@ -880,5 +880,19 @@
       "UNITY/saul/StreamingAssets",
       "UNITY/treeshateyou"
     ]
+  ],
+  "bubblfan/biologyexams": [
+    "acfea3c40aaf3f2d64b32691bb93c6c93c69796a",
+    [
+      "bad-monday-simulator",
+      "bust-a-loop",
+      "generic-fighter-maybe",
+      "luminous-strike",
+      "nubbys-number-factory",
+      "oshi-oshi-punch",
+      "pac-man-horror",
+      "portaboy",
+      "swordfight"
+    ]
   ]
 }
