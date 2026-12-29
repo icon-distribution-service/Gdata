@@ -1,7 +1,7 @@
 {
   "html": "/distributed/3e5084af3273935e/",
   "covers": "/distributed/8051d12fab9091d9/",
-  "updated": "2026-12-29T23:02:17Z",
+  "updated": "2026-12-29T23:02:23Z",
   "sources": {
     "234sd4w5w45wers5tr-645758574456456/435345345346": "/distributed/7c6752af3bb541f6/",
     "3dcrazycattle/jride2": "/distributed/9100650286aaf5c8/",
@@ -102,7 +102,8 @@
     "bubblfan/ice-dodo": "/distributed/ae6413fb3c5601c2/",
     "bubbls/brogoofyahhmangogotonablacklistskullwiltingrose": "/distributed/b8e485132ee016db/",
     "bubbls/pokemonhacker@089de9f10d9c9f69d82ff286246138bd0015f31c": "/distributed/f0fa8089779d61d3/",
-    "bubbls/ugs-assets@5d03e63d760d24f4d1a0d3d7757cfae820b58814": "/distributed/df3b6bd818355f36/"
+    "bubbls/ugs-assets@5d03e63d760d24f4d1a0d3d7757cfae820b58814": "/distributed/df3b6bd818355f36/",
+    "bubbls/ugs-file-encryption@754a57837e92bb4552e8247c6a401bd4ce8e4ee7": "/distributed/e8ca1c7bed417f83/"
   },
   "repos": {
     "1516576790": {
@@ -205,7 +206,7 @@
     "1517306138": {
       "name": "66065edb88993922",
       "previous": [],
-      "bytes": 3009048657,
+      "bytes": 3022199183,
       "sources": [
         "whyisthisnotavalable/image-yy",
         "bubblfan/sprunki",
@@ -230,7 +231,8 @@
         "bubblfan/ice-dodo",
         "bubbls/brogoofyahhmangogotonablacklistskullwiltingrose",
         "bubbls/pokemonhacker@089de9f10d9c9f69d82ff286246138bd0015f31c",
-        "bubbls/ugs-assets@5d03e63d760d24f4d1a0d3d7757cfae820b58814"
+        "bubbls/ugs-assets@5d03e63d760d24f4d1a0d3d7757cfae820b58814",
+        "bubbls/ugs-file-encryption@754a57837e92bb4552e8247c6a401bd4ce8e4ee7"
       ]
     }
   },

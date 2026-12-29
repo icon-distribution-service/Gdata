@@ -1460,5 +1460,12 @@
       "fruit ninja",
       "fruit ninja/vendors.bundle.js"
     ]
+  ],
+  "bubbls/ugs-file-encryption@754a57837e92bb4552e8247c6a401bd4ce8e4ee7": [
+    "754a57837e92bb4552e8247c6a401bd4ce8e4ee7",
+    [
+      "587840_awesomeTanks.swf",
+      "599993_dingo.swf"
+    ]
   ]
 }
