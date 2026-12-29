@@ -1,102 +1,42 @@
-name: Sync freebuisness repos
+name: Sync asset repos
 
-# Runs on the 1st and 15th (about every 2 weeks). Cron has no true "every 14 days".
 on:
   schedule:
-    - cron: '0 6 1,15 * *'
+    - cron: '0 6 * * 1'   # every Monday 06:00 UTC
   workflow_dispatch:
 
 permissions:
   contents: write
 
-env:
-  SOURCE_BASE: https://github.com/freebuisness  # content cloned from here; URLs inside are rewritten to Gdata below
+concurrency:
+  group: asset-sync
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
-      # The repo is ~2 GB, so fetch only the files this workflow touches.
+      # The repo is several GB: fetch only text files and the mirrored folders.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
           filter: blob:none
           sparse-checkout: |
+            *.html
+            *.htm
+            *.js
+            *.mjs
+            *.css
+            *.json
+            *.xml
+            *.svg
+            *.txt
             /distributed/
-            /redir.json
-            /.sync-state.json
+            /scripts/
           sparse-checkout-cone-mode: false
 
-      - name: Sync changed repos
+      - name: Sync sources and repoint URLs
         run: |
-          set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          TYPES="html covers"
-          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          mkdir -p distributed
-          [ -f redir.json ] || echo '{"html":null,"covers":null,"updated":null}' > redir.json
-          [ -f .sync-state.json ] || echo '{}' > .sync-state.json
-
-          getj() { python3 -c "import json,sys; print((json.load(open(sys.argv[1])).get(sys.argv[2]) or ''))" "$1" "$2"; }
-
-          CHANGED=""
-          for t in $TYPES; do
-            # Cheap check: ask GitHub for the repo's latest commit without cloning
-            sha=$(git ls-remote "$SOURCE_BASE/$t.git" HEAD 2>/dev/null | cut -f1 || true)
-            if [ -z "$sha" ]; then echo "$t: repo empty or unreachable, skipping."; continue; fi
-            if [ "$sha" = "$(getj .sync-state.json $t)" ]; then echo "$t: no changes, skipping."; continue; fi
-
-            echo "$t: changed ($sha)"
-            id=$(openssl rand -hex 8)
-            tmp=$(mktemp -d)
-            git clone -q --depth 1 "$SOURCE_BASE/$t.git" "$tmp"
-            rm -rf "$tmp/.git"
-            old=$(getj redir.json $t | sed 's#^/distributed/##; s#/$##')
-            [ -n "$old" ] && rm -rf "distributed/$old"
-            mv "$tmp" "distributed/$id"
-            python3 - "$t" "/distributed/$id/" "$sha" "$NOW" <<'PYEOF'
-          import json,sys
-          t,route,sha,now=sys.argv[1:5]
-          r=json.load(open('redir.json')); r[t]=route; r['updated']=now
-          json.dump(r,open('redir.json','w'),indent=2); open('redir.json','a').write('\n')
-          s=json.load(open('.sync-state.json')); s[t]=sha
-          json.dump(s,open('.sync-state.json','w'),indent=2); open('.sync-state.json','a').write('\n')
-          PYEOF
-            CHANGED="$CHANGED $t"
-          done
-
-          python3 - <<'PYEOF2'
-          import json,os,re
-          r=json.load(open('redir.json'))
-          sub=lambda repo: '' if repo=='assets' else (r.get(repo) or '/').strip('/')+'/' if r.get(repo) else ''
-          bases=[
-            (r'(?:https?:)?//cdn\.jsdelivr\.net/gh/freebuisness/(assets|html|covers)(?:@[\w.-]+)?/', 'https://cdn.jsdelivr.net/gh/icon-distribution-service/gdata@main/'),
-            (r'https?://raw\.githubusercontent\.com/freebuisness/(assets|html|covers)/(?:refs/heads/)?[\w.-]+/', 'https://raw.githubusercontent.com/icon-distribution-service/gdata/main/'),
-            (r'https?://freebuisness\.github\.io/(assets|html|covers)/', 'https://icon-distribution-service.github.io/gdata/'),
-            (r'https?://github\.com/freebuisness/(assets|html|covers)/(?:(?:blob|raw|tree)/[\w.-]+/)?', 'https://github.com/icon-distribution-service/gdata/blob/main/'),
-          ]
-          pats=[(re.compile(a,re.I),b) for a,b in bases]
-          ext=('.html','.htm','.js','.mjs','.css','.json','.txt','.svg','.xml','.md')
-          n=0
-          for root,_,fs in os.walk('distributed'):
-            for f in fs:
-              if not f.lower().endswith(ext): continue
-              fp=os.path.join(root,f)
-              try: t=open(fp,encoding='utf-8').read()
-              except Exception: continue
-              if 'freebuisness' not in t.lower(): continue
-              o=t
-              for rx,b in pats:
-                t=rx.sub(lambda m: b+sub(m.group(1)), t)
-              if t!=o: open(fp,'w',encoding='utf-8').write(t); n+=1
-          print('rewrote',n,'files to Gdata paths')
-          PYEOF2
-
-          git add -A
-          if git diff --cached --quiet; then echo "Nothing to commit."; else
-            git commit -m "Sync freebuisness:$CHANGED"
-            git push origin HEAD
-          fi
+          python3 scripts/sync.py
