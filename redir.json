@@ -21,32 +21,7 @@
     "ant9012/emu-updated": "/distributed/94f77fa8e66123aa/",
     "nbjrkzddz/5yrgdegfwfew4@d3772e576f5a2ad716d32ace9c7e5b94f59ded9e": "/distributed/8c949763560594c0/"
   },
-  "repos": {
-    "1516320351": {
-      "name": "0ce6d7511752d4da",
-      "previous": [
-        "Gdata2"
-      ],
-      "bytes": 0,
-      "sources": []
-    },
-    "1516320515": {
-      "name": "562de6662d8dcd6c",
-      "previous": [
-        "Gdata3"
-      ],
-      "bytes": 0,
-      "sources": []
-    },
-    "1516320714": {
-      "name": "1855305367507bf8",
-      "previous": [
-        "Gdata4"
-      ],
-      "bytes": 0,
-      "sources": []
-    }
-  },
+  "repos": {},
   "identity": {
     "owner": "icon-distribution-service",
     "repo": "gdata",
