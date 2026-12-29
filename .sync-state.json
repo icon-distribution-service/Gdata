@@ -1425,5 +1425,12 @@
       "",
       "loader.js"
     ]
+  ],
+  "bubblfan/fancade": [
+    "12e8c2fbd608c19711d799e4e46759ac6eb16df3",
+    [
+      "gobble",
+      "poki-sdk.js"
+    ]
   ]
 }
